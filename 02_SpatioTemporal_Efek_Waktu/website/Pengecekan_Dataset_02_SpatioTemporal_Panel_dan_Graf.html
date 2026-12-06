@@ -38,6 +38,21 @@
   .step-card h3 { margin:0 0 6px; font-size:0.9rem; color:#0f2240; border-bottom:1px solid #e2e8f0; padding-bottom:4px; }
   .step-card.hl { background:#f0fdf4; border-color:#10b981; }
   .formula-box { font-family:Consolas,monospace; font-size:0.75rem; background:#0f172a; color:#38bdf8; padding:8px 10px; border-radius:7px; margin:6px 0; white-space:pre-line; }
+
+  .wb-tabs { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 12px; border-bottom:2px solid #cbd5e1; padding-bottom:10px; }
+  .wb-btn { padding:8px 13px; border:1px solid #cbd5e1; border-radius:8px; background:#f8fafc; font-weight:700; font-size:0.8rem; cursor:pointer; color:#0f2240; }
+  .wb-btn.active { background:#0f2240; color:#fff; border-color:#0f2240; }
+  .wb-pane { display:none; gap:12px; }
+  .wb-pane.active { display:grid; }
+  .wb-sec { border:1px solid #cbd5e1; border-radius:10px; padding:12px 14px; background:#f8fafc; font-size:0.82rem; line-height:1.5; }
+  .wb-sec.hl { background:#f0fdf4; border-color:#10b981; }
+  .wb-sec h4 { margin:0 0 7px; font-size:0.9rem; color:#0f2240; display:flex; justify-content:space-between; align-items:center; }
+  .wb-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:960px) { .wb-grid2 { grid-template-columns:1fr; } }
+  .wb-svg { width:100%; overflow-x:auto; background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:8px; text-align:center; }
+  .wb-svg svg { max-width:100%; height:auto; }
+  .calc-step { background:#fff; border-left:4px solid #1d4ed8; padding:8px 11px; border-radius:6px; margin:6px 0; border-top:1px solid #e2e8f0; border-right:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0; }
+  .calc-step b { color:#0f2240; }
 </style>
 </head>
 <body>
@@ -99,32 +114,99 @@
   </div>
   
   <div class="card" id="modelGuideCard">
-    <h2>Cara Kerja Model Spatio-Temporal Pakai Angka Nyata 2024 &rarr; 2025 (Mudah Dipahami) <span class="pill">Contoh Nyata: Karawang &amp; Bekasi</span></h2>
-    <p style="font-size:0.84rem;color:#334155;margin:0 0 10px;">Pada data panel waktu, kita tidak boleh mencontek angka tahun 2025 saat melatih model untuk tahun 2022–2024. Mari ikuti contoh nyata <b>Karawang (<code>3215</code>)</b> dan <b>Kab. Bekasi (<code>3216</code>)</b> dari tabel di atas:</p>
-    <div class="step-grid">
-      <div class="step-card hl">
-        <h3>Langkah 1: Hitung Rangkuman Tetangga Per Tahun (Terpisah)</h3>
-        Tahun 2022, 2023, dan 2024 dihitung sendiri-sendiri grafnya (graf 2024 hanya menghubungkan Karawang 2024 ke Bekasi 2024, tidak ke 2025).<br>
-        Rata-rata nasional &amp; mesin Stage 1 dipelajari <b>hanya dari tahun 2022–2024</b>:
-        <div class="formula-box">Z_2024 = Rangkuman Tetangga Tahun 2024
-Z_2025 = Rangkuman Tetangga Tahun 2025 (dihitung pakai rumus 2022–2024!)</div>
+    <h2>Workbench Detail Proses Spatio-Temporal (Bentuk Data Panel &rarr; Diagram SVG &rarr; Rumus &rarr; Hitungan Angka Nyata 2024&rarr;2025 &rarr; Output) <span class="pill">5 Tab Lengkap</span></h2>
+    <div class="wb-tabs">
+      <button class="wb-btn active" onclick="openWb('wb-iso',this)">1. Isolasi Snapshot &amp; Anti-Leakage</button>
+      <button class="wb-btn" onclick="openWb('wb-sh',this)">2. Shared Stage-1 Encoder Lintas Waktu</button>
+      <button class="wb-btn" onclick="openWb('wb-lag',this)">3. Mode A (Struct) vs Mode B (1-Yr Lag)</button>
+      <button class="wb-btn" onclick="openWb('wb-gru',this)">4. Mode C: ST-NAGAE + Temporal GRU</button>
+      <button class="wb-btn" onclick="openWb('wb-tw',this)">5. ST-NAGAE + Hybrid &amp; Two-Wave Shock</button>
+    </div>
+
+    <div id="wb-iso" class="wb-pane active">
+      <div class="wb-grid2">
+        <div class="wb-sec hl"><h4>1. Bentuk Data Input Panel</h4>
+          Indonesia Panel: <code>2.056 baris = 514 Kab/Kota &times; 4 Tahun (2022..2025)</code>.<br>
+          <b>Aturan Pembagian Kronologis:</b> Latih = <code>2022, 2023, 2024</code> (<code>1.542</code> baris) &rarr; Uji Masa Depan (OOT) = <code>2025</code> (<code>514</code> baris).
+        </div>
+        <div class="wb-sec hl"><h4>2. Rumusan Causal Scaler &amp; Per-t Isolation</h4>
+          <div class="formula-box">(&mu;_train, &sigma;_train) dihitung HANYA pada t &isin; {2022, 2023, 2024}
+X~_2025 = (X_2025 &minus; &mu;_train) / &sigma;_train
+Sisi graf G_t: hanya (i, t) &harr; (j, t), dilarang menghubungkan t ke t+1!</div>
+        </div>
       </div>
-      <div class="step-card hl">
-        <h3>Langkah 2: Tiga Cara Menggabung Memori Waktu</h3>
-        &bull; <b>Mode A (<code>Struct_OOT</code>):</b> Menebak TPT 2025 hanya dari kondisi 2025 (<code>Data 2025 + Z 2025</code>), tanpa melihat TPT 2024. Hasil Indonesia: <code>R&sup2; = 0,6435</code>.<br>
-        &bull; <b>Mode B (<code>SimpleLag_OOT</code>):</b> Memasukkan <b>memori tahun lalu</b> dari tabel: TPT Karawang 2024 (<code>8,355%</code>) &amp; Bekasi 2024 (<code>8,645%</code>) ikut digabung:
-        <div class="formula-box">Input 2025 = [Data 2025 + Z 2025 + TPT 2024 (8,355%) + Z 2024]
-Hasil Tebakan ST-NAGAE + LightGBM = OOT R&sup2; 0,8779 (ASEAN-207 = 0,9813)</div>
-        &bull; <b>Mode C (<code>Temporal GRU</code>):</b> Membaca urutan 2 tahun berurutan <code>[Tahun 2024 &rarr; Tahun 2025]</code> seperti membaca cerita bersambung.
+      <div class="wb-sec"><h4>3. Diagram Bantu Alur Proses (Causal Anti-Leakage)</h4><div class="wb-svg"><svg viewBox="0 0 880 128" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker></defs><rect x="15" y="22" width="165" height="78" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/><text x="97.5" y="55.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="bold" fill="#0f2240">Train: 2022, 23, 24</text><text x="97.5" y="72.0" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#334155">Scaler (&mu;,&sigma;) fit di sini</text><line x1="180" y1="61" x2="240" y2="61" stroke="#334155" stroke-width="2" marker-end="url(#arw)"/><text x="210.0" y="55.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#334155">Per-t</text><rect x="240" y="22" width="200" height="78" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/><text x="340.0" y="55.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="bold" fill="#0f2240">Graf Terisolasi G_t</text><text x="340.0" y="72.0" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#334155">(i,t) <-> (j,t), nol bocoran!</text><line x1="440" y1="61" x2="505" y2="61" stroke="#334155" stroke-width="2" marker-end="url(#arw)"/><text x="472.5" y="55.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#334155">Bekukan</text><rect x="505" y="22" width="175" height="78" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/><text x="592.5" y="55.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="bold" fill="#0f2240">OOT Test: 2025</text><text x="592.5" y="72.0" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#334155">Pakai Scaler 22–24!</text><line x1="680" y1="61" x2="730" y2="61" stroke="#334155" stroke-width="2" marker-end="url(#arw)"/><rect x="730" y="22" width="135" height="78" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/><text x="797.5" y="55.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="bold" fill="#0f2240">Evaluasi OOT</text><text x="797.5" y="72.0" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#334155">Chronological Split</text></svg></div></div>
+      <div class="wb-sec"><h4>4. Contoh Nyata &amp; Verifikasi Output</h4>
+        Jika Karawang (<code>3215</code>) pada tahun 2025 memiliki <code>TPT = 8,375%</code>, angka tersebut disimpan terpisah sebagai kunci jawaban tahun uji; tidak pernah ikut menghitung rata-rata standar scaler maupun pelatihan Stage 1.</div>
+    </div>
+
+    <div id="wb-sh" class="wb-pane">
+      <div class="wb-grid2">
+        <div class="wb-sec hl"><h4>1. Bentuk Input Shared Encoder</h4>
+          Tiga tensor tahun latih berurutan: <code>X~_2022</code>, <code>X~_2023</code>, <code>X~_2024</code> masing-masing berukuran <code>[514, 21]</code> (atau <code>[3130, 7]</code> US, <code>[253, 4]</code> EU, <code>[207, 8]</code> ASEAN-207).
+        </div>
+        <div class="wb-sec hl"><h4>2. Rumusan Shared Reconstruction Loss</h4>
+          <div class="formula-box">L_rec_total = (1/3) &Sigma;_{t&isin;{22,23,24}} MSE( X~_t , Dec(Enc(X~_t, G)) )
+Z_2025 = FrozenEnc(X~_2025, G)  [Tanpa update bobot!]</div>
+        </div>
       </div>
-      <div class="step-card hl">
-        <h3>Langkah 3: Hitung Shock 2 Gelombang (Gelombang 1 di 2024 &rarr; Gelombang 2 di 2025)</h3>
-        Misal Karawang kena PHK di <b>tahun 2024</b>:<br>
-        <b>1) Gelombang 1 (Seketika di 2024):</b> Tetangga Bekasi langsung naik <code>+0,0313%</code> karena <code>Z_2024</code> berubah.<br>
-        <b>2) Gelombang 2 (Efek Sisa di 2025):</b> Angka <code>TPT_2024</code> &amp; <code>Z_2024</code> Bekasi yang sudah terlanjur naik tadi otomatis masuk ke rumus input tahun 2025!
-        <div class="formula-box">Akibat memori tahun lalu (63,98% + 9,20%), tebakan Bekasi di 2025 ikut naik +0,0806%!
-(Sedangkan model biasa tanpa graf tetap 0,0000% di tahun 2024 maupun 2025)</div>
+      <div class="wb-sec"><h4>3. Diagram Bantu Alur Proses (Shared Stage 1 Across Time)</h4><div class="wb-svg"><svg viewBox="0 0 880 128" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker></defs><rect x="15" y="16" width="170" height="42" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/><text x="100.0" y="31.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="bold" fill="#0f2240">X~_2022, 23, 24</text><text x="100.0" y="48.0" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#334155">Train Snapshots</text><rect x="15" y="70" width="170" height="42" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/><text x="100.0" y="85.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="bold" fill="#0f2240">X~_2025</text><text x="100.0" y="102.0" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#334155">OOT Test Snapshot</text><line x1="185" y1="37" x2="255" y2="52" stroke="#334155" stroke-width="2" marker-end="url(#arw)"/><line x1="185" y1="91" x2="255" y2="74" stroke="#334155" stroke-width="2" marker-end="url(#arw)"/><rect x="255" y="22" width="215" height="82" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/><text x="362.5" y="57.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="bold" fill="#0f2240">Shared GATv2 Encoder</text><text x="362.5" y="74.0" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#334155">1 Bobot W_enc untuk semua t</text><line x1="470" y1="63" x2="535" y2="63" stroke="#334155" stroke-width="2" marker-end="url(#arw)"/><text x="502.5" y="57.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#334155">MSE</text><rect x="535" y="22" width="160" height="82" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.6"/><text x="615.0" y="57.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="bold" fill="#0f2240">Laten Z_22..Z_25</text><text x="615.0" y="74.0" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#334155">Tiap tahun punya Z_t (514x16)</text><line x1="695" y1="63" x2="740" y2="63" stroke="#334155" stroke-width="2" marker-end="url(#arw)"/><rect x="740" y="22" width="125" height="82" rx="8" fill="#dcfce7" stroke="#047857" stroke-width="1.6"/><text x="802.5" y="57.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="bold" fill="#0f2240">Siap Stage 2</text><text x="802.5" y="74.0" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#334155">Zero Leakage!</text></svg></div></div>
+      <div class="wb-sec"><h4>4. Contoh Nyata &amp; Output Laten</h4>
+        Satu mesin GATv2 yang sama menghasilkan matriks rangkuman tetangga <code>Z_2022</code>, <code>Z_2023</code>, <code>Z_2024</code>, dan <code>Z_2025</code> secara konsisten sehingga pola tetangga tahun 2024 dan 2025 berada dalam skala ruang laten yang sama.</div>
+    </div>
+
+    <div id="wb-lag" class="wb-pane">
+      <div class="wb-grid2">
+        <div class="wb-sec hl"><h4>1. Bentuk Data Input (Struct vs 1-Yr Lag)</h4>
+          &bull; <b>Mode A (<code>Struct_OOT</code>):</b> <code>H_{i,t} = [X~_t || Z_t]</code> (tanpa menyertakan TPT tahun lalu).<br>
+          &bull; <b>Mode B (<code>SimpleLag_OOT</code>):</b> <code>H_{i,t}^lag = [X~_t || Z_t || y_{t-1} || Z_{t-1}]</code> (total <code>21+16+1+16 = 54</code> kolom di Indonesia).
+        </div>
+        <div class="wb-sec hl"><h4>2. Rumusan &amp; Contoh Nyata Karawang (2024 &rarr; 2025)</h4>
+          <div class="formula-box">Karawang (3215): TPT 2024 (y_{t-1}) = 8,355%, TPT Asli 2025 = 8,375%
+Bekasi (3216):   TPT 2024 (y_{t-1}) = 8,645%, TPT Asli 2025 = 9,255%
+Mode A (Struct) menebak dari struktur 2025 saja &rarr; OOT R2 = 0,6435
+Mode B (1-Yr Lag) menggabung y_24 + Z_24        &rarr; OOT R2 = 0,8779!</div>
+        </div>
       </div>
+      <div class="wb-sec"><h4>3. Diagram Bantu Alur Proses (Mode A vs Mode B)</h4><div class="wb-svg"><svg viewBox="0 0 900 132" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker></defs><rect x="15" y="14" width="185" height="48" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/><text x="107.5" y="32.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="bold" fill="#0f2240">Mode A (Struct_OOT)</text><text x="107.5" y="49.0" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#334155">[X~_t || Z_t] (Tanpa y_t-1)</text><rect x="15" y="72" width="185" height="48" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/><text x="107.5" y="90.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="bold" fill="#0f2240">Mode B (1-Yr Lag)</text><text x="107.5" y="107.0" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#334155">[X~_t || Z_t || y_t-1 || Z_t-1]</text><line x1="200" y1="38" x2="280" y2="38" stroke="#334155" stroke-width="2" marker-end="url(#arw)"/><line x1="200" y1="96" x2="280" y2="96" stroke="#334155" stroke-width="2" marker-end="url(#arw)"/><rect x="280" y="14" width="240" height="48" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/><text x="400.0" y="32.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="bold" fill="#0f2240">Hasil Indo Struct OOT</text><text x="400.0" y="49.0" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#334155">ST-Hybrid R2 = 0.6435</text><rect x="280" y="72" width="240" height="48" rx="8" fill="#dcfce7" stroke="#047857" stroke-width="1.6"/><text x="400.0" y="90.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="bold" fill="#0f2240">Hasil Indo 1-Yr Lag</text><text x="400.0" y="107.0" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#334155">ST-LGBM R2 = 0.8779</text><line x1="520" y1="96" x2="585" y2="74" stroke="#334155" stroke-width="2" marker-end="url(#arw)"/><rect x="585" y="24" width="295" height="82" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/><text x="732.5" y="59.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="bold" fill="#0f2240">Kontribusi Memori TreeSHAP</text><text x="732.5" y="76.0" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#334155">y_t-1=63.98% | X_t=17.74% | Z_t+Z_t-1=18.3%</text></svg></div></div>
+      <div class="wb-sec"><h4>4. Output &amp; TreeSHAP Memori Waktu</h4>
+        Atribusi pada Indonesia 2025: <b>Inersia 1-Tahun <code>y_{t-1}</code> = <code>63.98%</code></b>, <b>Fitur Lokal <code>X_t</code> = <code>17.74%</code></b>, <b>Spasial Sezaman <code>Z_t</code> = <code>9.08%</code></b>, dan <b>Spasial Tertunda <code>Z_{t-1}</code> = <code>9.2%</code></b>.</div>
+    </div>
+
+    <div id="wb-gru" class="wb-pane">
+      <div class="wb-grid2">
+        <div class="wb-sec hl"><h4>1. Bentuk Tensor Sekuens 3D</h4>
+          <code>Seq &isin; R^(N &times; 2 &times; D)</code> di mana langkah ke-1 adalah <code>[X~_{t-1} || Z_{t-1} || y_{t-1}]</code> dan langkah ke-2 adalah <code>[X~_t || Z_t || y_{t-1}]</code>.
+        </div>
+        <div class="wb-sec hl"><h4>2. Rumusan Temporal GRU</h4>
+          <div class="formula-box">h_t = GRU(Seq_t, h_{t-1})   [hidden=48]
+&#375;_t = Linear(GELU(LayerNorm(h_t)))</div>
+        </div>
+      </div>
+      <div class="wb-sec"><h4>3. Diagram Bantu Alur Proses (Temporal GRU)</h4><div class="wb-svg"><svg viewBox="0 0 880 128" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker></defs><rect x="15" y="22" width="190" height="80" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/><text x="110.0" y="56.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="bold" fill="#0f2240">Step t-1 (Tahun 2024)</text><text x="110.0" y="73.0" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#334155">[X~_24 || Z_24 || y_24]</text><line x1="205" y1="62" x2="260" y2="62" stroke="#334155" stroke-width="2" marker-end="url(#arw)"/><rect x="260" y="22" width="190" height="80" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/><text x="355.0" y="56.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="bold" fill="#0f2240">Step t (Tahun 2025)</text><text x="355.0" y="73.0" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#334155">[X~_25 || Z_25 || y_24]</text><line x1="450" y1="62" x2="510" y2="62" stroke="#334155" stroke-width="2" marker-end="url(#arw)"/><text x="480.0" y="56.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#334155">Seq [N,2,D]</text><rect x="510" y="22" width="175" height="80" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/><text x="597.5" y="56.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="bold" fill="#0f2240">GRU(hid=48) + LN</text><text x="597.5" y="73.0" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#334155">Gate Update & Reset</text><line x1="685" y1="62" x2="735" y2="62" stroke="#334155" stroke-width="2" marker-end="url(#arw)"/><rect x="735" y="22" width="130" height="80" rx="8" fill="#dcfce7" stroke="#047857" stroke-width="1.6"/><text x="800.0" y="56.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="bold" fill="#0f2240">Output GRU</text><text x="800.0" y="73.0" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#334155">OOT R2 = 0.8582</text></svg></div></div>
+      <div class="wb-sec"><h4>4. Output Terukur Lintas 4 Panel</h4>
+        &bull; <b>Indonesia 2025:</b> <code>OOT R&sup2; = 0.8582</code>, <code>AUC = 0.9527</code>.<br>
+        &bull; <b>US Counties 2024 (`12.520` rows):</b> <code>OOT R&sup2; = 0,9268</code> | <b>Eurostat 2025:</b> <code>OOT R&sup2; = 0,9008</code> (`AUC = 0,9787`).</div>
+    </div>
+
+    <div id="wb-tw" class="wb-pane">
+      <div class="wb-grid2">
+        <div class="wb-sec hl"><h4>1. Bentuk Data &amp; Rumus Propagasi 2 Gelombang</h4>
+          <div class="formula-box">Gelombang 1 (t=2024): X'_24 = X_24 &minus; 2,2&sigma; (Karawang-Bekasi) &rarr; Z'_24
+  Dampak 1-Hop = | &#375;(X'_24, Z'_24) &minus; &#375;(X_24, Z_24) |
+Gelombang 2 (t=2025): y'_24 = y_24 + &Delta;&#375;_24 masuk ke input 2025!
+  H'_25 = [ X~_25 || Z_25 || y'_24 || Z'_24 ] &rarr; Dampak Carry-Over 2025</div>
+        </div>
+        <div class="wb-sec hl"><h4>2. Contoh Hitungan Nyata (Indonesia &amp; ASEAN-207)</h4>
+          <div class="calc-step"><b>Indonesia (2024 &rarr; 2025):</b><br>
+          &bull; <b>Wave 1 (2024):</b> Tetangga 1-hop naik <code>+0.0313%</code> (`LGBM`) / <code>+0.0304%</code> (`ExpDL`).<br>
+          &bull; <b>Wave 2 (2025):</b> Efek sisa terbawa ke 2025 sebesar <code>+0.0806%</code> (`LGBM`) / <code>+0.1082%</code> (`ExpDL`) / <code>+0.0916%</code> (`Hybrid`).</div>
+          <div class="calc-step"><b>ASEAN-207 (2017 &rarr; 2018):</b> Wave 1 = <code>0.0722</code> &rarr; Wave 2 = <code>0.0318</code> (LightGBM murni tetap <code>0,0000</code>).</div>
+        </div>
+      </div>
+      <div class="wb-sec"><h4>3. Diagram Bantu Alur Proses (Two-Wave Carry-Over)</h4><div class="wb-svg"><svg viewBox="0 0 920 134" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker></defs><rect x="10" y="24" width="175" height="84" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/><text x="97.5" y="60.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="bold" fill="#0f2240">Shock 2024 (Karawang)</text><text x="97.5" y="77.0" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#334155">Fitur 2024 turun -2.2s</text><line x1="185" y1="66" x2="245" y2="66" stroke="#334155" stroke-width="2" marker-end="url(#arw)"/><text x="215.0" y="60.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#334155">Z'_24</text><rect x="245" y="24" width="195" height="84" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/><text x="342.5" y="60.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="bold" fill="#0f2240">Wave 1 (Seketika 2024)</text><text x="342.5" y="77.0" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#334155">Bekasi naik +0.0313%</text><line x1="440" y1="66" x2="505" y2="66" stroke="#334155" stroke-width="2" marker-end="url(#arw)"/><text x="472.5" y="60.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="bold" fill="#334155">y'_24, Z'_24</text><rect x="505" y="24" width="210" height="84" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/><text x="610.0" y="60.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="bold" fill="#0f2240">Masuk Lag Tahun 2025</text><text x="610.0" y="77.0" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#334155">H'_25=[X_25||Z_25||y'_24||Z'_24]</text><line x1="715" y1="66" x2="765" y2="66" stroke="#334155" stroke-width="2" marker-end="url(#arw)"/><rect x="765" y="24" width="145" height="84" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/><text x="837.5" y="60.0" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="bold" fill="#0f2240">Wave 2 (2025)</text><text x="837.5" y="77.0" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#334155">Bekasi +0.0806%</text></svg></div></div>
+      <div class="wb-sec"><h4>4. Output Akhir ST-NAGAE + Hybrid</h4>
+        Menggabungkan ketajaman pohon (`0,60`) dan kelancaran saraf (`0,40`) lintas tahun menghasilkan <code>OOT R&sup2; = 0.8763</code> (Indonesia), <code>0,9263</code> (US), <code>0,9139</code> (Eurostat), dan <code>0,9604</code> (`AUC = 0,9992`, ASEAN-207).</div>
     </div>
   </div>
 
@@ -139,6 +221,13 @@ const DATA = {"indo_panel": {"title": "Indonesia 514 Kab/Kota Panel (2022–2025
 let page = 1, tChart = null;
 
 function esc(v) { return String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function openWb(id, btn) {
+  document.querySelectorAll(".wb-pane").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".wb-btn").forEach(b => b.classList.remove("active"));
+  const el = document.getElementById(id);
+  if (el) el.classList.add("active");
+  if (btn) btn.classList.add("active");
+}
 function renderTbl(wrapId, rows) {
   if (!rows || !rows.length) { document.getElementById(wrapId).innerHTML = "<p style='padding:12px;color:#64748b;'>Tidak ada baris cocok.</p>"; return; }
   const cols = Object.keys(rows[0]);
