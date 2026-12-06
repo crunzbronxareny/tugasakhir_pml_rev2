@@ -1,0 +1,413 @@
+idx_u,idx_v,unit_u,unit_v,iso_u,iso_v,name_u,name_v,edge_type,dist_deg
+0,36,BRN.0_1,MYS.14_1,BRN,MYS,Brunei Darussalam (Unified),Sarawak,Cross-Border Land,2.4145
+0,43,BRN.0_1,MYS.5_1,BRN,MYS,Brunei Darussalam (Unified),Labuan,Maritime Sea-Bridge,0.9073
+1,2,IDN.10_1,IDN.11_1,IDN,IDN,Jawa Tengah,Jawa Timur,Domestic Land,2.5741
+1,25,IDN.10_1,IDN.33_1,IDN,IDN,Jawa Tengah,Di Yogyakarta,Domestic Land,0.681
+1,32,IDN.10_1,IDN.9_1,IDN,IDN,Jawa Tengah,Jawa Barat,Domestic Land,2.6198
+2,21,IDN.11_1,IDN.2_1,IDN,IDN,Jawa Timur,Bali,Maritime Sea-Bridge,2.4852
+3,5,IDN.12_1,IDN.14_1,IDN,IDN,Kalimantan Barat,Kalimantan Tengah,Domestic Land,2.7516
+3,6,IDN.12_1,IDN.15_1,IDN,IDN,Kalimantan Barat,Kalimantan Timur,Domestic Land,5.4457
+3,36,IDN.12_1,MYS.14_1,IDN,MYS,Kalimantan Barat,Sarawak,Cross-Border Land,3.4613
+4,5,IDN.13_1,IDN.14_1,IDN,IDN,Kalimantan Selatan,Kalimantan Tengah,Domestic Land,2.4541
+4,6,IDN.13_1,IDN.15_1,IDN,IDN,Kalimantan Selatan,Kalimantan Timur,Domestic Land,4.4241
+4,17,IDN.13_1,IDN.26_1,IDN,IDN,Kalimantan Selatan,Sulawesi Selatan,Maritime Sea-Bridge,4.7792
+5,6,IDN.14_1,IDN.15_1,IDN,IDN,Kalimantan Tengah,Kalimantan Timur,Domestic Land,4.1675
+6,35,IDN.15_1,MYS.13_1,IDN,MYS,Kalimantan Timur,Sabah,Cross-Border Land,4.0895
+6,36,IDN.15_1,MYS.14_1,IDN,MYS,Kalimantan Timur,Sarawak,Cross-Border Land,3.3187
+7,31,IDN.16_1,IDN.8_1,IDN,IDN,Kepulauan Riau,Jambi,Domestic Land,4.1601
+7,39,IDN.16_1,MYS.1_1,IDN,MYS,Kepulauan Riau,Johor,Maritime Strait (Johor-KepRiau),2.0934
+7,65,IDN.16_1,SGP.0_1,IDN,SGP,Kepulauan Riau,Singapore (City-State),Maritime Strait (SGP-KepRiau),1.5947
+8,23,IDN.17_1,IDN.31_1,IDN,IDN,Lampung,Sumatera Selatan,Domestic Land,1.9022
+8,27,IDN.17_1,IDN.4_1,IDN,IDN,Lampung,Banten,Maritime Sea-Bridge,1.8835
+8,28,IDN.17_1,IDN.5_1,IDN,IDN,Lampung,Bengkulu,Domestic Land,3.0217
+9,10,IDN.18_1,IDN.19_1,IDN,IDN,Maluku Utara,Maluku,Maritime Sea-Bridge,5.4475
+9,20,IDN.18_1,IDN.29_1,IDN,IDN,Maluku Utara,Sulawesi Utara,Maritime Sea-Bridge,3.1948
+10,14,IDN.19_1,IDN.22_1,IDN,IDN,Maluku,Papua Barat,Maritime Sea-Bridge,4.1298
+11,24,IDN.1_1,IDN.32_1,IDN,IDN,Aceh,Sumatera Utara,Domestic Land,2.9542
+12,13,IDN.20_1,IDN.21_1,IDN,IDN,Nusa Tenggara Barat,Nusa Tenggara Timur,Maritime Sea-Bridge,4.7184
+12,21,IDN.20_1,IDN.2_1,IDN,IDN,Nusa Tenggara Barat,Bali,Maritime Sea-Bridge,2.3874
+13,19,IDN.21_1,IDN.28_1,IDN,IDN,Nusa Tenggara Timur,Sulawesi Tenggara,Maritime Sea-Bridge,5.1353
+13,143,IDN.21_1,TLS.0_1,IDN,TLS,Nusa Tenggara Timur,Timor-Leste (Unified),Cross-Border Land,3.6976
+14,15,IDN.22_1,IDN.23_1,IDN,IDN,Papua Barat,Papua,Domestic Land,6.2958
+16,22,IDN.24_1,IDN.30_1,IDN,IDN,Riau,Sumatera Barat,Domestic Land,1.9113
+16,24,IDN.24_1,IDN.32_1,IDN,IDN,Riau,Sumatera Utara,Domestic Land,3.2273
+16,31,IDN.24_1,IDN.8_1,IDN,IDN,Riau,Jambi,Domestic Land,2.3915
+16,39,IDN.24_1,MYS.1_1,IDN,MYS,Riau,Johor,Malacca Strait (Johor-Riau),2.2081
+16,44,IDN.24_1,MYS.6_1,IDN,MYS,Riau,Melaka,Malacca Strait (Melaka-Riau),1.8799
+17,18,IDN.26_1,IDN.27_1,IDN,IDN,Sulawesi Selatan,Sulawesi Tengah,Domestic Land,2.5016
+17,19,IDN.26_1,IDN.28_1,IDN,IDN,Sulawesi Selatan,Sulawesi Tenggara,Domestic Land,1.9507
+18,19,IDN.27_1,IDN.28_1,IDN,IDN,Sulawesi Tengah,Sulawesi Tenggara,Domestic Land,3.083
+18,29,IDN.27_1,IDN.6_1,IDN,IDN,Sulawesi Tengah,Gorontalo,Domestic Land,2.5443
+20,29,IDN.29_1,IDN.6_1,IDN,IDN,Sulawesi Utara,Gorontalo,Domestic Land,2.2221
+22,24,IDN.30_1,IDN.32_1,IDN,IDN,Sumatera Barat,Sumatera Utara,Domestic Land,3.3547
+22,28,IDN.30_1,IDN.5_1,IDN,IDN,Sumatera Barat,Bengkulu,Domestic Land,3.2694
+22,31,IDN.30_1,IDN.8_1,IDN,IDN,Sumatera Barat,Jambi,Domestic Land,2.411
+22,34,IDN.30_1,MYS.11_1,IDN,MYS,Sumatera Barat,Pulau Pinang,Malacca Strait (Penang-Sumut),6.2216
+23,26,IDN.31_1,IDN.3_1,IDN,IDN,Sumatera Selatan,Bangka Belitung,Maritime Sea-Bridge,2.503
+23,28,IDN.31_1,IDN.5_1,IDN,IDN,Sumatera Selatan,Bengkulu,Domestic Land,1.8601
+23,31,IDN.31_1,IDN.8_1,IDN,IDN,Sumatera Selatan,Jambi,Domestic Land,2.0969
+27,30,IDN.4_1,IDN.7_1,IDN,IDN,Banten,Jakarta Raya,Domestic Land,0.7693
+27,32,IDN.4_1,IDN.9_1,IDN,IDN,Banten,Jawa Barat,Domestic Land,1.564
+28,31,IDN.5_1,IDN.8_1,IDN,IDN,Bengkulu,Jambi,Domestic Land,1.8739
+30,32,IDN.7_1,IDN.9_1,IDN,IDN,Jakarta Raya,Jawa Barat,Domestic Land,1.0511
+33,40,MYS.10_1,MYS.2_1,MYS,MYS,Perlis,Kedah,Domestic Land,0.6735
+33,122,MYS.10_1,THA.61_1,MYS,THA,Perlis,Satun,Cross-Border Land,0.448
+33,125,MYS.10_1,THA.64_1,MYS,THA,Perlis,Songkhla,Cross-Border Land,0.5259
+34,40,MYS.11_1,MYS.2_1,MYS,MYS,Pulau Pinang,Kedah,Domestic Land,0.6158
+34,47,MYS.11_1,MYS.9_1,MYS,MYS,Pulau Pinang,Perak,Domestic Land,0.9277
+35,36,MYS.13_1,MYS.14_1,MYS,MYS,Sabah,Sarawak,Domestic Land,4.7099
+35,57,MYS.13_1,PHL.109_1,MYS,PHL,Sabah,ARMM,Sulu Sea (Sabah-BARMM),6.3609
+37,42,MYS.15_1,MYS.4_1,MYS,MYS,Selangor,Kuala Lumpur,Domestic Land,0.2294
+37,45,MYS.15_1,MYS.7_1,MYS,MYS,Selangor,Negeri Sembilan,Domestic Land,0.8619
+37,46,MYS.15_1,MYS.8_1,MYS,MYS,Selangor,Pahang,Domestic Land,1.1403
+37,47,MYS.15_1,MYS.9_1,MYS,MYS,Selangor,Perak,Domestic Land,1.5532
+38,41,MYS.16_1,MYS.3_1,MYS,MYS,Trengganu,Kelantan,Domestic Land,0.9888
+38,46,MYS.16_1,MYS.8_1,MYS,MYS,Trengganu,Pahang,Domestic Land,1.2633
+39,44,MYS.1_1,MYS.6_1,MYS,MYS,Johor,Melaka,Domestic Land,1.1164
+39,45,MYS.1_1,MYS.7_1,MYS,MYS,Johor,Negeri Sembilan,Domestic Land,1.3869
+39,46,MYS.1_1,MYS.8_1,MYS,MYS,Johor,Pahang,Domestic Land,1.8832
+39,204,MYS.1_1,VNM.7_1,MYS,VNM,Johor,Bà Rịa  Vũng Tàu,South China Sea (BRVT-Johor),9.3763
+40,47,MYS.2_1,MYS.9_1,MYS,MYS,Kedah,Perak,Domestic Land,1.2732
+40,125,MYS.2_1,THA.64_1,MYS,THA,Kedah,Songkhla,Cross-Border Land,0.9921
+40,138,MYS.2_1,THA.76_1,MYS,THA,Kedah,Yala,Cross-Border Land,0.6615
+41,46,MYS.3_1,MYS.8_1,MYS,MYS,Kelantan,Pahang,Domestic Land,1.63
+41,47,MYS.3_1,MYS.9_1,MYS,MYS,Kelantan,Perak,Domestic Land,1.052
+41,91,MYS.3_1,THA.33_1,MYS,THA,Kelantan,Narathiwat,Cross-Border Land,0.9518
+44,45,MYS.6_1,MYS.7_1,MYS,MYS,Melaka,Negeri Sembilan,Domestic Land,0.4628
+45,46,MYS.7_1,MYS.8_1,MYS,MYS,Negeri Sembilan,Pahang,Domestic Land,1.0149
+46,47,MYS.8_1,MYS.9_1,MYS,MYS,Pahang,Perak,Domestic Land,1.7709
+47,91,MYS.9_1,THA.33_1,MYS,THA,Perak,Narathiwat,Cross-Border Land,1.5358
+47,138,MYS.9_1,THA.76_1,MYS,THA,Perak,Yala,Cross-Border Land,1.4287
+48,51,PHL.100_1,PHL.103_1,PHL,PHL,Western Visayas,Central Visayas,Domestic Land,1.3308
+48,64,PHL.100_1,PHL.116_1,PHL,PHL,Western Visayas,Mimaropa,Maritime Sea-Bridge,2.7978
+49,52,PHL.101_1,PHL.104_1,PHL,PHL,Bicol Region,Eastern Visayas,Maritime Sea-Bridge,2.281
+49,63,PHL.101_1,PHL.115_1,PHL,PHL,Bicol Region,Calabarzon,Domestic Land,2.123
+50,53,PHL.102_1,PHL.105_1,PHL,PHL,Zamboanga Peninsula,Northern Mindanao,Domestic Land,1.8332
+51,52,PHL.103_1,PHL.104_1,PHL,PHL,Central Visayas,Eastern Visayas,Maritime Sea-Bridge,2.0914
+51,53,PHL.103_1,PHL.105_1,PHL,PHL,Central Visayas,Northern Mindanao,Maritime Sea-Bridge,2.02
+53,54,PHL.105_1,PHL.106_1,PHL,PHL,Northern Mindanao,Davao Region,Domestic Land,1.527
+53,55,PHL.105_1,PHL.107_1,PHL,PHL,Northern Mindanao,Soccsksargen,Domestic Land,1.5742
+53,56,PHL.105_1,PHL.108_1,PHL,PHL,Northern Mindanao,Caraga,Domestic Land,1.2906
+53,57,PHL.105_1,PHL.109_1,PHL,PHL,Northern Mindanao,ARMM,Domestic Land,1.8628
+54,55,PHL.106_1,PHL.107_1,PHL,PHL,Davao Region,Soccsksargen,Domestic Land,1.1776
+54,56,PHL.106_1,PHL.108_1,PHL,PHL,Davao Region,Caraga,Domestic Land,1.6042
+55,57,PHL.107_1,PHL.109_1,PHL,PHL,Soccsksargen,ARMM,Domestic Land,1.5476
+58,60,PHL.110_1,PHL.112_1,PHL,PHL,Cordillera Administrative Region,Ilocos Regions,Domestic Land,0.7202
+58,61,PHL.110_1,PHL.113_1,PHL,PHL,Cordillera Administrative Region,Cagayan Valley,Domestic Land,0.6978
+59,62,PHL.111_1,PHL.114_1,PHL,PHL,National Capital Region,Central Luzon,Domestic Land,0.8187
+59,63,PHL.111_1,PHL.115_1,PHL,PHL,National Capital Region,Calabarzon,Domestic Land,0.6708
+60,61,PHL.112_1,PHL.113_1,PHL,PHL,Ilocos Regions,Cagayan Valley,Domestic Land,1.2785
+60,62,PHL.112_1,PHL.114_1,PHL,PHL,Ilocos Regions,Central Luzon,Domestic Land,1.5555
+61,62,PHL.113_1,PHL.114_1,PHL,PHL,Cagayan Valley,Central Luzon,Domestic Land,2.03
+62,63,PHL.114_1,PHL.115_1,PHL,PHL,Central Luzon,Calabarzon,Domestic Land,1.4176
+66,67,THA.10_1,THA.11_1,THA,THA,Chiang Mai,Chiang Rai,Domestic Land,1.5534
+66,75,THA.10_1,THA.19_1,THA,THA,Chiang Mai,Lampang,Domestic Land,0.9124
+66,77,THA.10_1,THA.20_1,THA,THA,Chiang Mai,Lamphun,Domestic Land,0.7087
+66,80,THA.10_1,THA.23_1,THA,THA,Chiang Mai,Mae Hong Son,Domestic Land,0.696
+66,130,THA.10_1,THA.69_1,THA,THA,Chiang Mai,Tak,Domestic Land,2.0753
+67,75,THA.11_1,THA.19_1,THA,THA,Chiang Rai,Lampang,Domestic Land,1.5614
+67,100,THA.11_1,THA.41_1,THA,THA,Chiang Rai,Phayao,Domestic Land,0.6928
+68,113,THA.12_1,THA.53_1,THA,THA,Chon Buri,Rayong,Domestic Land,0.4044
+68,131,THA.12_1,THA.6_1,THA,THA,Chon Buri,Chachoengsao,Domestic Land,0.4749
+68,142,THA.12_1,THA.9_1,THA,THA,Chon Buri,Chanthaburi,Domestic Land,0.9783
+69,110,THA.13_1,THA.50_1,THA,THA,Chumphon,Phachuap Khiri Khan,Domestic Land,1.7002
+69,111,THA.13_1,THA.51_1,THA,THA,Chumphon,Ranong,Domestic Land,0.5238
+69,128,THA.13_1,THA.67_1,THA,THA,Chumphon,Surat Thani,Domestic Land,1.2956
+70,73,THA.14_1,THA.17_1,THA,THA,Kalasin,Khon Kaen,Domestic Land,1.0665
+70,81,THA.14_1,THA.24_1,THA,THA,Kalasin,Maha Sarakham,Domestic Land,0.7766
+70,82,THA.14_1,THA.25_1,THA,THA,Kalasin,Mukdahan,Domestic Land,0.8958
+70,114,THA.14_1,THA.54_1,THA,THA,Kalasin,Roi Et,Domestic Land,0.7337
+70,116,THA.14_1,THA.56_1,THA,THA,Kalasin,Sakon Nakhon,Domestic Land,0.7886
+70,135,THA.14_1,THA.73_1,THA,THA,Kalasin,Udon Thani,Domestic Land,1.0992
+71,88,THA.15_1,THA.30_1,THA,THA,Kam Phaeng Phet,Nakhon Sawan,Domestic Land,0.8963
+71,103,THA.15_1,THA.44_1,THA,THA,Kam Phaeng Phet,Phichit,Domestic Land,0.8143
+71,104,THA.15_1,THA.45_1,THA,THA,Kam Phaeng Phet,Phitsanulok,Domestic Land,1.2019
+71,126,THA.15_1,THA.65_1,THA,THA,Kam Phaeng Phet,Sukhothai,Domestic Land,0.9444
+71,130,THA.15_1,THA.69_1,THA,THA,Kam Phaeng Phet,Tak,Domestic Land,0.8366
+72,84,THA.16_1,THA.27_1,THA,THA,Kanchanburi,Nakhon Pathom,Domestic Land,1.243
+72,112,THA.16_1,THA.52_1,THA,THA,Kanchanburi,Ratchaburi,Domestic Land,1.1754
+72,127,THA.16_1,THA.66_1,THA,THA,Kanchanburi,Suphan Buri,Domestic Land,0.8421
+72,130,THA.16_1,THA.69_1,THA,THA,Kanchanburi,Tak,Domestic Land,2.1484
+72,136,THA.16_1,THA.74_1,THA,THA,Kanchanburi,Uthai Thani,Domestic Land,0.8787
+73,78,THA.17_1,THA.21_1,THA,THA,Khon Kaen,Loei,Domestic Land,1.3742
+73,81,THA.17_1,THA.24_1,THA,THA,Khon Kaen,Maha Sarakham,Domestic Land,0.7164
+73,86,THA.17_1,THA.29_1,THA,THA,Khon Kaen,Nakhon Ratchasima,Domestic Land,1.5239
+73,92,THA.17_1,THA.34_1,THA,THA,Khon Kaen,Nongbua Lamphu,Domestic Land,0.8203
+73,101,THA.17_1,THA.42_1,THA,THA,Khon Kaen,Phetchabun,Domestic Land,1.4406
+73,120,THA.17_1,THA.5_1,THA,THA,Khon Kaen,Buri Ram,Domestic Land,1.6313
+73,135,THA.17_1,THA.73_1,THA,THA,Khon Kaen,Udon Thani,Domestic Land,1.0564
+73,141,THA.17_1,THA.8_1,THA,THA,Khon Kaen,Chaiyaphum,Domestic Land,0.8489
+74,89,THA.18_1,THA.31_1,THA,THA,Krabi,Nakhon Si Thammarat,Domestic Land,0.8018
+74,97,THA.18_1,THA.39_1,THA,THA,Krabi,Phangnga,Domestic Land,0.7966
+74,107,THA.18_1,THA.48_1,THA,THA,Krabi,Phuket,Maritime Sea-Bridge,0.6986
+74,128,THA.18_1,THA.67_1,THA,THA,Krabi,Surat Thani,Domestic Land,0.9074
+74,132,THA.18_1,THA.70_1,THA,THA,Krabi,Trang,Domestic Land,0.845
+75,77,THA.19_1,THA.20_1,THA,THA,Lampang,Lamphun,Domestic Land,0.5946
+75,100,THA.19_1,THA.41_1,THA,THA,Lampang,Phayao,Domestic Land,1.1312
+75,106,THA.19_1,THA.47_1,THA,THA,Lampang,Phrae,Domestic Land,0.5684
+75,126,THA.19_1,THA.65_1,THA,THA,Lampang,Sukhothai,Domestic Land,1.084
+75,130,THA.19_1,THA.69_1,THA,THA,Lampang,Tak,Domestic Land,1.7644
+76,82,THA.1_1,THA.25_1,THA,THA,Amnat Chareon,Mukdahan,Domestic Land,0.7112
+76,134,THA.1_1,THA.72_1,THA,THA,Amnat Chareon,Ubon Ratchathani,Domestic Land,0.7981
+76,139,THA.1_1,THA.77_1,THA,THA,Amnat Chareon,Yasothon,Domestic Land,0.4005
+77,130,THA.20_1,THA.69_1,THA,THA,Lamphun,Tak,Domestic Land,1.4129
+78,92,THA.21_1,THA.34_1,THA,THA,Loei,Nongbua Lamphu,Domestic Land,0.7062
+78,93,THA.21_1,THA.35_1,THA,THA,Loei,Nong Khai,Domestic Land,1.3065
+78,101,THA.21_1,THA.42_1,THA,THA,Loei,Phetchabun,Domestic Land,1.2414
+78,104,THA.21_1,THA.45_1,THA,THA,Loei,Phitsanulok,Domestic Land,1.1685
+78,135,THA.21_1,THA.73_1,THA,THA,Loei,Udon Thani,Domestic Land,1.2335
+79,86,THA.22_1,THA.29_1,THA,THA,Lop Buri,Nakhon Ratchasima,Domestic Land,1.2182
+79,87,THA.22_1,THA.2_1,THA,THA,Lop Buri,Ang Thong,Domestic Land,0.7278
+79,88,THA.22_1,THA.30_1,THA,THA,Lop Buri,Nakhon Sawan,Domestic Land,0.9489
+79,101,THA.22_1,THA.42_1,THA,THA,Lop Buri,Phetchabun,Domestic Land,1.1902
+79,105,THA.22_1,THA.46_1,THA,THA,Lop Buri,Phra Nakhon Sri Ayuthaya,Domestic Land,0.8406
+79,121,THA.22_1,THA.60_1,THA,THA,Lop Buri,Saraburi,Domestic Land,0.4831
+79,124,THA.22_1,THA.63_1,THA,THA,Lop Buri,Singburi,Domestic Land,0.5831
+79,141,THA.22_1,THA.8_1,THA,THA,Lop Buri,Chaiyaphum,Domestic Land,1.3093
+80,130,THA.23_1,THA.69_1,THA,THA,Mae Hong Son,Tak,Domestic Land,2.2275
+81,114,THA.24_1,THA.54_1,THA,THA,Maha Sarakham,Roi Et,Domestic Land,0.6531
+81,120,THA.24_1,THA.5_1,THA,THA,Maha Sarakham,Buri Ram,Domestic Land,1.1958
+81,129,THA.24_1,THA.68_1,THA,THA,Maha Sarakham,Surin,Domestic Land,1.2142
+82,85,THA.25_1,THA.28_1,THA,THA,Mukdahan,Nakhon Phanom,Domestic Land,0.8269
+82,114,THA.25_1,THA.54_1,THA,THA,Mukdahan,Roi Et,Domestic Land,0.9542
+82,116,THA.25_1,THA.56_1,THA,THA,Mukdahan,Sakon Nakhon,Domestic Land,1.0745
+82,139,THA.25_1,THA.77_1,THA,THA,Mukdahan,Yasothon,Domestic Land,0.6921
+83,86,THA.26_1,THA.29_1,THA,THA,Nakhon Nayok,Nakhon Ratchasima,Domestic Land,1.1963
+83,95,THA.26_1,THA.37_1,THA,THA,Nakhon Nayok,Pathum Thani,Domestic Land,0.5114
+83,108,THA.26_1,THA.49_1,THA,THA,Nakhon Nayok,Prachin Buri,Domestic Land,0.5051
+83,121,THA.26_1,THA.60_1,THA,THA,Nakhon Nayok,Saraburi,Domestic Land,0.4417
+83,131,THA.26_1,THA.6_1,THA,THA,Nakhon Nayok,Chachoengsao,Domestic Land,0.6621
+84,94,THA.27_1,THA.36_1,THA,THA,Nakhon Pathom,Nonthaburi,Domestic Land,0.2886
+84,98,THA.27_1,THA.3_1,THA,THA,Nakhon Pathom,Bangkok Metropolis,Domestic Land,0.541
+84,105,THA.27_1,THA.46_1,THA,THA,Nakhon Pathom,Phra Nakhon Sri Ayuthaya,Domestic Land,0.5946
+84,112,THA.27_1,THA.52_1,THA,THA,Nakhon Pathom,Ratchaburi,Domestic Land,0.6552
+84,118,THA.27_1,THA.58_1,THA,THA,Nakhon Pathom,Samut Sakhon,Domestic Land,0.3721
+84,127,THA.27_1,THA.66_1,THA,THA,Nakhon Pathom,Suphan Buri,Domestic Land,0.7128
+85,109,THA.28_1,THA.4_1,THA,THA,Nakhon Phanom,Bueng Kan,Domestic Land,1.0445
+85,116,THA.28_1,THA.56_1,THA,THA,Nakhon Phanom,Sakon Nakhon,Domestic Land,0.6036
+86,108,THA.29_1,THA.49_1,THA,THA,Nakhon Ratchasima,Prachin Buri,Domestic Land,1.0173
+86,115,THA.29_1,THA.55_1,THA,THA,Nakhon Ratchasima,Sa Kaew,Domestic Land,1.1912
+86,120,THA.29_1,THA.5_1,THA,THA,Nakhon Ratchasima,Buri Ram,Domestic Land,0.8593
+86,121,THA.29_1,THA.60_1,THA,THA,Nakhon Ratchasima,Saraburi,Domestic Land,1.1434
+86,141,THA.29_1,THA.8_1,THA,THA,Nakhon Ratchasima,Chaiyaphum,Domestic Land,1.1115
+87,105,THA.2_1,THA.46_1,THA,THA,Ang Thong,Phra Nakhon Sri Ayuthaya,Domestic Land,0.3297
+87,124,THA.2_1,THA.63_1,THA,THA,Ang Thong,Singburi,Domestic Land,0.2912
+87,127,THA.2_1,THA.66_1,THA,THA,Ang Thong,Suphan Buri,Domestic Land,0.4584
+88,101,THA.30_1,THA.42_1,THA,THA,Nakhon Sawan,Phetchabun,Domestic Land,1.1507
+88,103,THA.30_1,THA.44_1,THA,THA,Nakhon Sawan,Phichit,Domestic Land,0.607
+88,124,THA.30_1,THA.63_1,THA,THA,Nakhon Sawan,Singburi,Domestic Land,0.794
+88,130,THA.30_1,THA.69_1,THA,THA,Nakhon Sawan,Tak,Domestic Land,1.7091
+88,136,THA.30_1,THA.74_1,THA,THA,Nakhon Sawan,Uthai Thani,Domestic Land,0.7515
+88,140,THA.30_1,THA.7_1,THA,THA,Nakhon Sawan,Chai Nat,Domestic Land,0.5653
+89,99,THA.31_1,THA.40_1,THA,THA,Nakhon Si Thammarat,Phatthalung,Domestic Land,0.9141
+89,125,THA.31_1,THA.64_1,THA,THA,Nakhon Si Thammarat,Songkhla,Domestic Land,1.6325
+89,128,THA.31_1,THA.67_1,THA,THA,Nakhon Si Thammarat,Surat Thani,Domestic Land,0.968
+89,132,THA.31_1,THA.70_1,THA,THA,Nakhon Si Thammarat,Trang,Domestic Land,0.8654
+90,100,THA.32_1,THA.41_1,THA,THA,Nan,Phayao,Domestic Land,0.7521
+90,106,THA.32_1,THA.47_1,THA,THA,Nan,Phrae,Domestic Land,1.003
+90,137,THA.32_1,THA.75_1,THA,THA,Nan,Uttaradit,Domestic Land,1.1431
+91,96,THA.33_1,THA.38_1,THA,THA,Narathiwat,Pattani,Domestic Land,0.6627
+91,138,THA.33_1,THA.76_1,THA,THA,Narathiwat,Yala,Domestic Land,0.4896
+92,135,THA.34_1,THA.73_1,THA,THA,Nongbua Lamphu,Udon Thani,Domestic Land,0.6145
+93,109,THA.35_1,THA.4_1,THA,THA,Nong Khai,Bueng Kan,Domestic Land,0.9098
+93,116,THA.35_1,THA.56_1,THA,THA,Nong Khai,Sakon Nakhon,Domestic Land,1.1414
+93,135,THA.35_1,THA.73_1,THA,THA,Nong Khai,Udon Thani,Domestic Land,0.5159
+94,95,THA.36_1,THA.37_1,THA,THA,Nonthaburi,Pathum Thani,Domestic Land,0.3219
+94,98,THA.36_1,THA.3_1,THA,THA,Nonthaburi,Bangkok Metropolis,Domestic Land,0.2752
+94,105,THA.36_1,THA.46_1,THA,THA,Nonthaburi,Phra Nakhon Sri Ayuthaya,Domestic Land,0.4422
+95,98,THA.37_1,THA.3_1,THA,THA,Pathum Thani,Bangkok Metropolis,Domestic Land,0.2982
+95,105,THA.37_1,THA.46_1,THA,THA,Pathum Thani,Phra Nakhon Sri Ayuthaya,Domestic Land,0.3202
+95,121,THA.37_1,THA.60_1,THA,THA,Pathum Thani,Saraburi,Domestic Land,0.6548
+96,125,THA.38_1,THA.64_1,THA,THA,Pattani,Songkhla,Domestic Land,0.8324
+96,138,THA.38_1,THA.76_1,THA,THA,Pattani,Yala,Domestic Land,0.55
+97,111,THA.39_1,THA.51_1,THA,THA,Phangnga,Ranong,Domestic Land,1.3256
+97,128,THA.39_1,THA.67_1,THA,THA,Phangnga,Surat Thani,Domestic Land,0.7656
+98,117,THA.3_1,THA.57_1,THA,THA,Bangkok Metropolis,Samut Prakan,Domestic Land,0.1956
+98,118,THA.3_1,THA.58_1,THA,THA,Bangkok Metropolis,Samut Sakhon,Domestic Land,0.4581
+98,131,THA.3_1,THA.6_1,THA,THA,Bangkok Metropolis,Chachoengsao,Domestic Land,0.8228
+99,122,THA.40_1,THA.61_1,THA,THA,Phatthalung,Satun,Domestic Land,0.6997
+99,125,THA.40_1,THA.64_1,THA,THA,Phatthalung,Songkhla,Domestic Land,0.7472
+99,132,THA.40_1,THA.70_1,THA,THA,Phatthalung,Trang,Domestic Land,0.4649
+100,106,THA.41_1,THA.47_1,THA,THA,Phayao,Phrae,Domestic Land,1.0394
+101,103,THA.42_1,THA.44_1,THA,THA,Phetchabun,Phichit,Domestic Land,0.8016
+101,104,THA.42_1,THA.45_1,THA,THA,Phetchabun,Phitsanulok,Domestic Land,0.9388
+101,141,THA.42_1,THA.8_1,THA,THA,Phetchabun,Chaiyaphum,Domestic Land,0.7116
+102,110,THA.43_1,THA.50_1,THA,THA,Phetchaburi,Phachuap Khiri Khan,Domestic Land,1.0005
+102,112,THA.43_1,THA.52_1,THA,THA,Phetchaburi,Ratchaburi,Domestic Land,0.5881
+102,119,THA.43_1,THA.59_1,THA,THA,Phetchaburi,Samut Songkhram,Domestic Land,0.5607
+103,104,THA.44_1,THA.45_1,THA,THA,Phichit,Phitsanulok,Domestic Land,0.751
+104,126,THA.45_1,THA.65_1,THA,THA,Phitsanulok,Sukhothai,Domestic Land,0.8781
+104,137,THA.45_1,THA.75_1,THA,THA,Phitsanulok,Uttaradit,Domestic Land,0.7655
+105,121,THA.46_1,THA.60_1,THA,THA,Phra Nakhon Sri Ayuthaya,Saraburi,Domestic Land,0.5642
+105,127,THA.46_1,THA.66_1,THA,THA,Phra Nakhon Sri Ayuthaya,Suphan Buri,Domestic Land,0.6879
+106,126,THA.47_1,THA.65_1,THA,THA,Phrae,Sukhothai,Domestic Land,1.0061
+106,137,THA.47_1,THA.75_1,THA,THA,Phrae,Uttaradit,Domestic Land,0.6383
+108,115,THA.49_1,THA.55_1,THA,THA,Prachin Buri,Sa Kaew,Domestic Land,0.7221
+108,131,THA.49_1,THA.6_1,THA,THA,Prachin Buri,Chachoengsao,Domestic Land,0.4955
+109,116,THA.4_1,THA.56_1,THA,THA,Bueng Kan,Sakon Nakhon,Domestic Land,0.7664
+111,128,THA.51_1,THA.67_1,THA,THA,Ranong,Surat Thani,Domestic Land,0.995
+112,118,THA.52_1,THA.58_1,THA,THA,Ratchaburi,Samut Sakhon,Domestic Land,0.6335
+112,119,THA.52_1,THA.59_1,THA,THA,Ratchaburi,Samut Songkhram,Domestic Land,0.3978
+113,142,THA.53_1,THA.9_1,THA,THA,Rayong,Chanthaburi,Domestic Land,0.7029
+114,123,THA.54_1,THA.62_1,THA,THA,Roi Et,Si Sa Ket,Domestic Land,1.1974
+114,129,THA.54_1,THA.68_1,THA,THA,Roi Et,Surin,Domestic Land,1.0432
+114,139,THA.54_1,THA.77_1,THA,THA,Roi Et,Yasothon,Domestic Land,0.5258
+115,120,THA.55_1,THA.5_1,THA,THA,Sa Kaew,Buri Ram,Domestic Land,1.2162
+115,131,THA.55_1,THA.6_1,THA,THA,Sa Kaew,Chachoengsao,Domestic Land,0.9082
+115,142,THA.55_1,THA.9_1,THA,THA,Sa Kaew,Chanthaburi,Domestic Land,0.9221
+116,135,THA.56_1,THA.73_1,THA,THA,Sakon Nakhon,Udon Thani,Domestic Land,0.96
+117,131,THA.57_1,THA.6_1,THA,THA,Samut Prakan,Chachoengsao,Domestic Land,0.7194
+118,119,THA.58_1,THA.59_1,THA,THA,Samut Sakhon,Samut Songkhram,Domestic Land,0.3117
+120,129,THA.5_1,THA.68_1,THA,THA,Buri Ram,Surin,Domestic Land,0.7032
+122,125,THA.61_1,THA.64_1,THA,THA,Satun,Songkhla,Domestic Land,0.6248
+122,132,THA.61_1,THA.70_1,THA,THA,Satun,Trang,Domestic Land,0.7796
+123,129,THA.62_1,THA.68_1,THA,THA,Si Sa Ket,Surin,Domestic Land,0.7129
+123,134,THA.62_1,THA.72_1,THA,THA,Si Sa Ket,Ubon Ratchathani,Domestic Land,0.8105
+123,139,THA.62_1,THA.77_1,THA,THA,Si Sa Ket,Yasothon,Domestic Land,1.0393
+124,127,THA.63_1,THA.66_1,THA,THA,Singburi,Suphan Buri,Domestic Land,0.5493
+124,140,THA.63_1,THA.7_1,THA,THA,Singburi,Chai Nat,Domestic Land,0.3889
+125,138,THA.64_1,THA.76_1,THA,THA,Songkhla,Yala,Domestic Land,1.0094
+126,130,THA.65_1,THA.69_1,THA,THA,Sukhothai,Tak,Domestic Land,1.0689
+126,137,THA.65_1,THA.75_1,THA,THA,Sukhothai,Uttaradit,Domestic Land,0.9437
+127,136,THA.66_1,THA.74_1,THA,THA,Suphan Buri,Uthai Thani,Domestic Land,0.8499
+127,140,THA.66_1,THA.7_1,THA,THA,Suphan Buri,Chai Nat,Domestic Land,0.5427
+130,136,THA.69_1,THA.74_1,THA,THA,Tak,Uthai Thani,Domestic Land,1.5298
+131,142,THA.6_1,THA.9_1,THA,THA,Chachoengsao,Chanthaburi,Domestic Land,1.0057
+133,142,THA.71_1,THA.9_1,THA,THA,Trat,Chanthaburi,Domestic Land,0.6916
+134,139,THA.72_1,THA.77_1,THA,THA,Ubon Ratchathani,Yasothon,Domestic Land,1.0499
+136,140,THA.74_1,THA.7_1,THA,THA,Uthai Thani,Chai Nat,Domestic Land,0.5881
+144,150,VNM.10_1,VNM.16_1,VNM,VNM,Bình Phước,Đăk Nông,Domestic Land,0.9123
+144,151,VNM.10_1,VNM.17_1,VNM,VNM,Bình Phước,Đồng Nai,Domestic Land,0.7492
+144,173,VNM.10_1,VNM.37_1,VNM,VNM,Bình Phước,Lâm Đồng,Domestic Land,1.1875
+144,191,VNM.10_1,VNM.53_1,VNM,VNM,Bình Phước,Tây Ninh,Domestic Land,0.8248
+144,206,VNM.10_1,VNM.9_1,VNM,VNM,Bình Phước,Bình Dương,Domestic Land,0.5937
+145,151,VNM.11_1,VNM.17_1,VNM,VNM,Bình Thuận,Đồng Nai,Domestic Land,0.8651
+145,173,VNM.11_1,VNM.37_1,VNM,VNM,Bình Thuận,Lâm Đồng,Domestic Land,0.6352
+145,180,VNM.11_1,VNM.43_1,VNM,VNM,Bình Thuận,Ninh Thuận,Domestic Land,1.0097
+145,204,VNM.11_1,VNM.7_1,VNM,VNM,Bình Thuận,Bà Rịa  Vũng Tàu,Domestic Land,0.9368
+146,152,VNM.12_1,VNM.18_1,VNM,VNM,Cần Thơ,Đồng Tháp,Domestic Land,0.4567
+146,154,VNM.12_1,VNM.1_1,VNM,VNM,Cần Thơ,An Giang,Domestic Land,0.5277
+146,159,VNM.12_1,VNM.24_1,VNM,VNM,Cần Thơ,Hậu Giang,Domestic Land,0.3434
+146,169,VNM.12_1,VNM.33_1,VNM,VNM,Cần Thơ,Kiên Giang,Domestic Land,0.5989
+146,200,VNM.12_1,VNM.61_1,VNM,VNM,Cần Thơ,Vĩnh Long,Domestic Land,0.4603
+147,165,VNM.13_1,VNM.2_1,VNM,VNM,Cà Mau,Bạc Liêu,Domestic Land,0.5208
+147,169,VNM.13_1,VNM.33_1,VNM,VNM,Cà Mau,Kiên Giang,Domestic Land,0.9537
+148,161,VNM.14_1,VNM.26_1,VNM,VNM,Cao Bằng,Hà Giang,Domestic Land,1.1078
+148,171,VNM.14_1,VNM.35_1,VNM,VNM,Cao Bằng,Lạng Sơn,Domestic Land,1.0521
+148,187,VNM.14_1,VNM.4_1,VNM,VNM,Cao Bằng,Bắc Kạn,Domestic Land,0.548
+148,199,VNM.14_1,VNM.60_1,VNM,VNM,Cao Bằng,Tuyên Quang,Domestic Land,1.0329
+149,150,VNM.15_1,VNM.16_1,VNM,VNM,Đắk Lắk,Đăk Nông,Domestic Land,0.7904
+149,156,VNM.15_1,VNM.21_1,VNM,VNM,Đắk Lắk,Gia Lai,Domestic Land,0.9737
+149,168,VNM.15_1,VNM.32_1,VNM,VNM,Đắk Lắk,Khánh Hòa,Domestic Land,0.968
+149,173,VNM.15_1,VNM.37_1,VNM,VNM,Đắk Lắk,Lâm Đồng,Domestic Land,1.0795
+149,182,VNM.15_1,VNM.45_1,VNM,VNM,Đắk Lắk,Phú Yên,Domestic Land,0.9206
+150,173,VNM.16_1,VNM.37_1,VNM,VNM,Đăk Nông,Lâm Đồng,Domestic Land,0.6273
+151,160,VNM.17_1,VNM.25_1,VNM,VNM,Đồng Nai,Hồ Chí Minh city,Domestic Land,0.5794
+151,173,VNM.17_1,VNM.37_1,VNM,VNM,Đồng Nai,Lâm Đồng,Domestic Land,1.1434
+151,204,VNM.17_1,VNM.7_1,VNM,VNM,Đồng Nai,Bà Rịa  Vũng Tàu,Domestic Land,0.4865
+151,206,VNM.17_1,VNM.9_1,VNM,VNM,Đồng Nai,Bình Dương,Domestic Land,0.5499
+152,154,VNM.18_1,VNM.1_1,VNM,VNM,Đồng Tháp,An Giang,Domestic Land,0.4281
+152,175,VNM.18_1,VNM.39_1,VNM,VNM,Đồng Tháp,Long An,Domestic Land,0.5874
+152,196,VNM.18_1,VNM.58_1,VNM,VNM,Đồng Tháp,Tiền Giang,Domestic Land,0.721
+152,200,VNM.18_1,VNM.61_1,VNM,VNM,Đồng Tháp,Vĩnh Long,Domestic Land,0.6006
+153,184,VNM.19_1,VNM.47_1,VNM,VNM,Đà Nẵng,Quảng Nam,Domestic Land,0.4894
+153,192,VNM.19_1,VNM.54_1,VNM,VNM,Đà Nẵng,Thừa Thiên  Huế,Domestic Land,0.6093
+154,169,VNM.1_1,VNM.33_1,VNM,VNM,An Giang,Kiên Giang,Domestic Land,0.5665
+155,172,VNM.20_1,VNM.36_1,VNM,VNM,Điện Biên,Lai Châu,Domestic Land,0.6278
+155,190,VNM.20_1,VNM.52_1,VNM,VNM,Điện Biên,Sơn La,Domestic Land,1.1672
+156,170,VNM.21_1,VNM.34_1,VNM,VNM,Gia Lai,Kon Tum,Domestic Land,0.9255
+156,182,VNM.21_1,VNM.45_1,VNM,VNM,Gia Lai,Phú Yên,Domestic Land,1.0307
+156,185,VNM.21_1,VNM.48_1,VNM,VNM,Gia Lai,Quảng Ngãi,Domestic Land,1.2623
+156,205,VNM.21_1,VNM.8_1,VNM,VNM,Gia Lai,Bình Định,Domestic Land,0.7808
+157,158,VNM.22_1,VNM.23_1,VNM,VNM,Hải Dương,Hải Phòng,Domestic Land,0.3548
+157,167,VNM.22_1,VNM.31_1,VNM,VNM,Hải Dương,Hưng Yên,Domestic Land,0.3223
+157,176,VNM.22_1,VNM.3_1,VNM,VNM,Hải Dương,Bắc Giang,Domestic Land,0.4435
+157,186,VNM.22_1,VNM.49_1,VNM,VNM,Hải Dương,Quảng Ninh,Domestic Land,0.9751
+157,193,VNM.22_1,VNM.55_1,VNM,VNM,Hải Dương,Thái Bình,Domestic Land,0.4274
+157,198,VNM.22_1,VNM.5_1,VNM,VNM,Hải Dương,Bắc Ninh,Domestic Land,0.3117
+158,186,VNM.23_1,VNM.49_1,VNM,VNM,Hải Phòng,Quảng Ninh,Domestic Land,0.7493
+158,193,VNM.23_1,VNM.55_1,VNM,VNM,Hải Phòng,Thái Bình,Domestic Land,0.4118
+159,165,VNM.24_1,VNM.2_1,VNM,VNM,Hậu Giang,Bạc Liêu,Domestic Land,0.4894
+159,169,VNM.24_1,VNM.33_1,VNM,VNM,Hậu Giang,Kiên Giang,Domestic Land,0.7143
+159,189,VNM.24_1,VNM.51_1,VNM,VNM,Hậu Giang,Sóc Trăng,Domestic Land,0.3769
+159,200,VNM.24_1,VNM.61_1,VNM,VNM,Hậu Giang,Vĩnh Long,Domestic Land,0.4848
+160,175,VNM.25_1,VNM.39_1,VNM,VNM,Hồ Chí Minh city,Long An,Domestic Land,0.5333
+160,191,VNM.25_1,VNM.53_1,VNM,VNM,Hồ Chí Minh city,Tây Ninh,Domestic Land,0.8611
+160,196,VNM.25_1,VNM.58_1,VNM,VNM,Hồ Chí Minh city,Tiền Giang,Domestic Land,0.5205
+160,204,VNM.25_1,VNM.7_1,VNM,VNM,Hồ Chí Minh city,Bà Rịa  Vũng Tàu,Domestic Land,0.5949
+160,206,VNM.25_1,VNM.9_1,VNM,VNM,Hồ Chí Minh city,Bình Dương,Domestic Land,0.4838
+161,174,VNM.26_1,VNM.38_1,VNM,VNM,Hà Giang,Lào Cai,Domestic Land,0.9534
+161,199,VNM.26_1,VNM.60_1,VNM,VNM,Hà Giang,Tuyên Quang,Domestic Land,0.714
+161,202,VNM.26_1,VNM.63_1,VNM,VNM,Hà Giang,Yên Bái,Domestic Land,1.0699
+162,163,VNM.27_1,VNM.28_1,VNM,VNM,Hà Nội,Hà Nam,Domestic Land,0.5304
+162,166,VNM.27_1,VNM.30_1,VNM,VNM,Hà Nội,Hòa Bình,Domestic Land,0.4754
+162,167,VNM.27_1,VNM.31_1,VNM,VNM,Hà Nội,Hưng Yên,Domestic Land,0.4047
+162,176,VNM.27_1,VNM.3_1,VNM,VNM,Hà Nội,Bắc Giang,Domestic Land,0.859
+162,181,VNM.27_1,VNM.44_1,VNM,VNM,Hà Nội,Phú Thọ,Domestic Land,0.6655
+162,194,VNM.27_1,VNM.56_1,VNM,VNM,Hà Nội,Thái Nguyên,Domestic Land,0.7045
+162,198,VNM.27_1,VNM.5_1,VNM,VNM,Hà Nội,Bắc Ninh,Domestic Land,0.4207
+162,201,VNM.27_1,VNM.62_1,VNM,VNM,Hà Nội,Vĩnh Phúc,Domestic Land,0.3893
+163,166,VNM.28_1,VNM.30_1,VNM,VNM,Hà Nam,Hòa Bình,Domestic Land,0.6391
+163,167,VNM.28_1,VNM.31_1,VNM,VNM,Hà Nam,Hưng Yên,Domestic Land,0.2901
+163,177,VNM.28_1,VNM.40_1,VNM,VNM,Hà Nam,Nam Định,Domestic Land,0.3692
+163,179,VNM.28_1,VNM.42_1,VNM,VNM,Hà Nam,Ninh Bình,Domestic Land,0.3223
+163,193,VNM.28_1,VNM.55_1,VNM,VNM,Hà Nam,Thái Bình,Domestic Land,0.4289
+164,178,VNM.29_1,VNM.41_1,VNM,VNM,Hà Tĩnh,Nghệ An,Domestic Land,1.2328
+164,183,VNM.29_1,VNM.46_1,VNM,VNM,Hà Tĩnh,Quảng Bình,Domestic Land,0.9414
+165,169,VNM.2_1,VNM.33_1,VNM,VNM,Bạc Liêu,Kiên Giang,Domestic Land,0.8756
+165,189,VNM.2_1,VNM.51_1,VNM,VNM,Bạc Liêu,Sóc Trăng,Domestic Land,0.5004
+166,179,VNM.30_1,VNM.42_1,VNM,VNM,Hòa Bình,Ninh Bình,Domestic Land,0.7224
+166,181,VNM.30_1,VNM.44_1,VNM,VNM,Hòa Bình,Phú Thọ,Domestic Land,0.6742
+166,190,VNM.30_1,VNM.52_1,VNM,VNM,Hòa Bình,Sơn La,Domestic Land,1.3712
+166,195,VNM.30_1,VNM.57_1,VNM,VNM,Hòa Bình,Thanh Hóa,Domestic Land,0.6394
+167,193,VNM.31_1,VNM.55_1,VNM,VNM,Hưng Yên,Thái Bình,Domestic Land,0.4557
+167,198,VNM.31_1,VNM.5_1,VNM,VNM,Hưng Yên,Bắc Ninh,Domestic Land,0.2979
+168,173,VNM.32_1,VNM.37_1,VNM,VNM,Khánh Hòa,Lâm Đồng,Domestic Land,1.1053
+168,180,VNM.32_1,VNM.43_1,VNM,VNM,Khánh Hòa,Ninh Thuận,Domestic Land,0.6455
+168,182,VNM.32_1,VNM.45_1,VNM,VNM,Khánh Hòa,Phú Yên,Domestic Land,0.844
+170,184,VNM.34_1,VNM.47_1,VNM,VNM,Kon Tum,Quảng Nam,Domestic Land,0.9448
+170,185,VNM.34_1,VNM.48_1,VNM,VNM,Kon Tum,Quảng Ngãi,Domestic Land,0.846
+171,176,VNM.35_1,VNM.3_1,VNM,VNM,Lạng Sơn,Bắc Giang,Domestic Land,0.5011
+171,186,VNM.35_1,VNM.49_1,VNM,VNM,Lạng Sơn,Quảng Ninh,Domestic Land,0.8888
+171,187,VNM.35_1,VNM.4_1,VNM,VNM,Lạng Sơn,Bắc Kạn,Domestic Land,0.8992
+171,194,VNM.35_1,VNM.56_1,VNM,VNM,Lạng Sơn,Thái Nguyên,Domestic Land,0.8099
+172,174,VNM.36_1,VNM.38_1,VNM,VNM,Lai Châu,Lào Cai,Domestic Land,0.9267
+172,190,VNM.36_1,VNM.52_1,VNM,VNM,Lai Châu,Sơn La,Domestic Land,1.4287
+172,202,VNM.36_1,VNM.63_1,VNM,VNM,Lai Châu,Yên Bái,Domestic Land,1.4833
+173,180,VNM.37_1,VNM.43_1,VNM,VNM,Lâm Đồng,Ninh Thuận,Domestic Land,0.7748
+174,202,VNM.38_1,VNM.63_1,VNM,VNM,Lào Cai,Yên Bái,Domestic Land,0.7439
+175,191,VNM.39_1,VNM.53_1,VNM,VNM,Long An,Tây Ninh,Domestic Land,0.6744
+175,196,VNM.39_1,VNM.58_1,VNM,VNM,Long An,Tiền Giang,Domestic Land,0.3597
+176,186,VNM.3_1,VNM.49_1,VNM,VNM,Bắc Giang,Quảng Ninh,Domestic Land,0.8105
+176,194,VNM.3_1,VNM.56_1,VNM,VNM,Bắc Giang,Thái Nguyên,Domestic Land,0.7374
+176,198,VNM.3_1,VNM.5_1,VNM,VNM,Bắc Giang,Bắc Ninh,Domestic Land,0.4494
+177,179,VNM.40_1,VNM.42_1,VNM,VNM,Nam Định,Ninh Bình,Domestic Land,0.3176
+177,193,VNM.40_1,VNM.55_1,VNM,VNM,Nam Định,Thái Bình,Domestic Land,0.2959
+178,195,VNM.41_1,VNM.57_1,VNM,VNM,Nghệ An,Thanh Hóa,Domestic Land,0.8911
+179,195,VNM.42_1,VNM.57_1,VNM,VNM,Ninh Bình,Thanh Hóa,Domestic Land,0.6083
+181,190,VNM.44_1,VNM.52_1,VNM,VNM,Phú Thọ,Sơn La,Domestic Land,1.0533
+181,199,VNM.44_1,VNM.60_1,VNM,VNM,Phú Thọ,Tuyên Quang,Domestic Land,0.8082
+181,201,VNM.44_1,VNM.62_1,VNM,VNM,Phú Thọ,Vĩnh Phúc,Domestic Land,0.4448
+181,202,VNM.44_1,VNM.63_1,VNM,VNM,Phú Thọ,Yên Bái,Domestic Land,0.7138
+182,205,VNM.45_1,VNM.8_1,VNM,VNM,Phú Yên,Bình Định,Domestic Land,0.9557
+183,188,VNM.46_1,VNM.50_1,VNM,VNM,Quảng Bình,Quảng Trị,Domestic Land,1.011
+184,185,VNM.47_1,VNM.48_1,VNM,VNM,Quảng Nam,Quảng Ngãi,Domestic Land,0.9135
+184,192,VNM.47_1,VNM.54_1,VNM,VNM,Quảng Nam,Thừa Thiên  Huế,Domestic Land,0.8666
+185,205,VNM.48_1,VNM.8_1,VNM,VNM,Quảng Ngãi,Bình Định,Domestic Land,0.9208
+187,194,VNM.4_1,VNM.56_1,VNM,VNM,Bắc Kạn,Thái Nguyên,Domestic Land,0.5688
+187,199,VNM.4_1,VNM.60_1,VNM,VNM,Bắc Kạn,Tuyên Quang,Domestic Land,0.5781
+188,192,VNM.50_1,VNM.54_1,VNM,VNM,Quảng Trị,Thừa Thiên  Huế,Domestic Land,0.7143
+189,197,VNM.51_1,VNM.59_1,VNM,VNM,Sóc Trăng,Trà Vinh,Domestic Land,0.4586
+189,200,VNM.51_1,VNM.61_1,VNM,VNM,Sóc Trăng,Vĩnh Long,Domestic Land,0.5477
+190,195,VNM.52_1,VNM.57_1,VNM,VNM,Sơn La,Thanh Hóa,Domestic Land,1.6969
+190,202,VNM.52_1,VNM.63_1,VNM,VNM,Sơn La,Yên Bái,Domestic Land,0.7667
+191,206,VNM.53_1,VNM.9_1,VNM,VNM,Tây Ninh,Bình Dương,Domestic Land,0.5303
+194,199,VNM.56_1,VNM.60_1,VNM,VNM,Thái Nguyên,Tuyên Quang,Domestic Land,0.6969
+194,201,VNM.56_1,VNM.62_1,VNM,VNM,Thái Nguyên,Vĩnh Phúc,Domestic Land,0.4234
+196,200,VNM.58_1,VNM.61_1,VNM,VNM,Tiền Giang,Vĩnh Long,Domestic Land,0.4341
+196,203,VNM.58_1,VNM.6_1,VNM,VNM,Tiền Giang,Bến Tre,Domestic Land,0.3202
+197,200,VNM.59_1,VNM.61_1,VNM,VNM,Trà Vinh,Vĩnh Long,Domestic Land,0.4474
+197,203,VNM.59_1,VNM.6_1,VNM,VNM,Trà Vinh,Bến Tre,Domestic Land,0.3562
+199,201,VNM.60_1,VNM.62_1,VNM,VNM,Tuyên Quang,Vĩnh Phúc,Domestic Land,0.8056
+199,202,VNM.60_1,VNM.63_1,VNM,VNM,Tuyên Quang,Yên Bái,Domestic Land,0.7758
+200,203,VNM.61_1,VNM.6_1,VNM,VNM,Vĩnh Long,Bến Tre,Domestic Land,0.478

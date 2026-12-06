@@ -1,0 +1,5 @@
+id,year,source,nodes,edges,features,target
+Indo_2025_Multidomain,2025,DJPK APBD p=12 + 11 BPS Multidomain Tables,514,1070,25,"tpt (Open Unemployment Rate 2025, %)"
+P1_US_Counties_2024,2024 (Growth 2020-2024),US Census Bureau SAIPE 2024 + Pop Estimates,3130,9096,7,"pov_all_pct_2024 (County Poverty Rate 2024, %)"
+P2_Eurostat_2024_2025,2024–2025 (Target 2025),Eurostat REST API + GISCO NUTS-2,253,563,4,"unemp_2025 (Regional Unemployment 2025, %)"
+P3_ASEAN_Subnational_2018,2018 (Latest Balanced ADM1),"DOSE v2.11 (IDN 32, MYS 15, THA 77, PHL 17, VNM 63) + WB WDI (SGP, BRN, TLS 1 unit each) + GADM 4.1",207,412,8,log_grp_pc_usd_2015 (Log Real GRP/capita)

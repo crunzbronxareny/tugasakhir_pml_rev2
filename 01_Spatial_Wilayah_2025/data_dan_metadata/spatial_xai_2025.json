@@ -1,0 +1,125 @@
+{
+  "gating_local_pct": 62.09,
+  "gating_spatial_pct": 37.91,
+  "shap_local_pct": 74.56,
+  "shap_spatial_pct": 25.44,
+  "top15_shap": [
+    {
+      "feature": "tpak_perempuan",
+      "mean_abs_shap": 0.7061,
+      "group": "Local Feature"
+    },
+    {
+      "feature": "share_pdrb_primer",
+      "mean_abs_shap": 0.171,
+      "group": "Local Feature"
+    },
+    {
+      "feature": "rasio_pajak_pad",
+      "mean_abs_shap": 0.1596,
+      "group": "Local Feature"
+    },
+    {
+      "feature": "Z_8",
+      "mean_abs_shap": 0.1495,
+      "group": "Spatial Z"
+    },
+    {
+      "feature": "rls",
+      "mean_abs_shap": 0.1232,
+      "group": "Local Feature"
+    },
+    {
+      "feature": "p0_miskin",
+      "mean_abs_shap": 0.0997,
+      "group": "Local Feature"
+    },
+    {
+      "feature": "sanitasi_layak",
+      "mean_abs_shap": 0.0936,
+      "group": "Local Feature"
+    },
+    {
+      "feature": "tpak_laki",
+      "mean_abs_shap": 0.0848,
+      "group": "Local Feature"
+    },
+    {
+      "feature": "log_transfer_pusat",
+      "mean_abs_shap": 0.0836,
+      "group": "Local Feature"
+    },
+    {
+      "feature": "log_industri",
+      "mean_abs_shap": 0.0812,
+      "group": "Local Feature"
+    },
+    {
+      "feature": "hls",
+      "mean_abs_shap": 0.0753,
+      "group": "Local Feature"
+    },
+    {
+      "feature": "rasio_belanja_modal",
+      "mean_abs_shap": 0.072,
+      "group": "Local Feature"
+    },
+    {
+      "feature": "lpe_adhk",
+      "mean_abs_shap": 0.0716,
+      "group": "Local Feature"
+    },
+    {
+      "feature": "Z_0",
+      "mean_abs_shap": 0.0684,
+      "group": "Spatial Z"
+    },
+    {
+      "feature": "Z_15",
+      "mean_abs_shap": 0.0632,
+      "group": "Spatial Z"
+    }
+  ],
+  "top10_jacobian": [
+    {
+      "feature": "lpe_adhk",
+      "l2_sens": 0.9214
+    },
+    {
+      "feature": "titik_konektivitas",
+      "l2_sens": 0.9031
+    },
+    {
+      "feature": "indeks_konektivitas_maritim",
+      "l2_sens": 0.8142
+    },
+    {
+      "feature": "sanitasi_layak",
+      "l2_sens": 0.8061
+    },
+    {
+      "feature": "rasio_belanja_modal",
+      "l2_sens": 0.7669
+    },
+    {
+      "feature": "rasio_pajak_pad",
+      "l2_sens": 0.7526
+    },
+    {
+      "feature": "pengeluaran_perkapita",
+      "l2_sens": 0.7366
+    },
+    {
+      "feature": "log_luas_km2",
+      "l2_sens": 0.7312
+    },
+    {
+      "feature": "log_pdrb_adhk",
+      "l2_sens": 0.7227
+    },
+    {
+      "feature": "kepadatan_jalan",
+      "l2_sens": 0.7199
+    }
+  ]
+}

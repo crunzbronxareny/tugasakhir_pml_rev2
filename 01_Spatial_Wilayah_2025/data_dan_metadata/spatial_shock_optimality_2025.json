@@ -1,0 +1,258 @@
+{
+  "sar_rho": 0.25,
+  "deltas": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0
+  ],
+  "dose_curves": {
+    "ML_LightGBM": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "SAR_LeSagePace": [
+      0.0,
+      0.0015,
+      0.0031,
+      0.0046,
+      0.0061,
+      0.0076,
+      0.0092
+    ],
+    "E2E_GATv2": [
+      0.0,
+      0.0348,
+      0.0692,
+      0.1068,
+      0.1527,
+      0.2004,
+      0.2481
+    ],
+    "NAGAE_LightGBM": [
+      0.0,
+      0.0327,
+      0.0551,
+      0.0893,
+      0.1115,
+      0.1668,
+      0.1831
+    ],
+    "NAGAE_ExpDL": [
+      0.0,
+      0.025,
+      0.0512,
+      0.0773,
+      0.1022,
+      0.1281,
+      0.1532
+    ],
+    "NAGAE_HybridDual": [
+      0.0,
+      0.0263,
+      0.042,
+      0.0716,
+      0.0944,
+      0.1335,
+      0.1495
+    ]
+  },
+  "hop_decay": {
+    "ML_LightGBM": {
+      "0-Hop (Epicenter)": 0.4322,
+      "1-Hop (Bordering)": 0.0,
+      "2-Hop (Secondary)": 0.0,
+      "3-Hop (Tertiary)": 0.0,
+      ">=4-Hop (Distant)": 0.0
+    },
+    "SAR_LeSagePace": {
+      "0-Hop (Epicenter)": 0.1047,
+      "1-Hop (Bordering)": 0.0061,
+      "2-Hop (Secondary)": 0.0005,
+      "3-Hop (Tertiary)": 0.0,
+      ">=4-Hop (Distant)": 0.0
+    },
+    "E2E_GATv2": {
+      "0-Hop (Epicenter)": 0.299,
+      "1-Hop (Bordering)": 0.1527,
+      "2-Hop (Secondary)": 0.0439,
+      "3-Hop (Tertiary)": 0.0,
+      ">=4-Hop (Distant)": 0.0
+    },
+    "NAGAE_LightGBM": {
+      "0-Hop (Epicenter)": 0.4843,
+      "1-Hop (Bordering)": 0.1115,
+      "2-Hop (Secondary)": 0.0398,
+      "3-Hop (Tertiary)": 0.0,
+      ">=4-Hop (Distant)": 0.0
+    },
+    "NAGAE_ExpDL": {
+      "0-Hop (Epicenter)": 0.5063,
+      "1-Hop (Bordering)": 0.1022,
+      "2-Hop (Secondary)": 0.0197,
+      "3-Hop (Tertiary)": 0.0,
+      ">=4-Hop (Distant)": 0.0
+    },
+    "NAGAE_HybridDual": {
+      "0-Hop (Epicenter)": 0.462,
+      "1-Hop (Bordering)": 0.0944,
+      "2-Hop (Secondary)": 0.0276,
+      "3-Hop (Tertiary)": 0.0,
+      ">=4-Hop (Distant)": 0.0
+    }
+  },
+  "statistical_table": [
+    {
+      "Model": "ML_LightGBM",
+      "0Hop": 0.4322,
+      "1Hop_Mean": 0.0,
+      "1Hop_Std": 0.0,
+      "CV_pct": 0.0,
+      "2Hop_Mean": 0.0,
+      "Spearman_Decay": -0.7071,
+      "Dose_Smooth_R2": 0.0
+    },
+    {
+      "Model": "SAR_LeSagePace",
+      "0Hop": 0.1047,
+      "1Hop_Mean": 0.0061,
+      "1Hop_Std": 0.0,
+      "CV_pct": 0.0,
+      "2Hop_Mean": 0.0005,
+      "Spearman_Decay": -1.0,
+      "Dose_Smooth_R2": 1.0
+    },
+    {
+      "Model": "E2E_GATv2",
+      "0Hop": 0.299,
+      "1Hop_Mean": 0.1527,
+      "1Hop_Std": 0.0596,
+      "CV_pct": 39.04,
+      "2Hop_Mean": 0.0439,
+      "Spearman_Decay": -0.9747,
+      "Dose_Smooth_R2": 0.9944
+    },
+    {
+      "Model": "NAGAE_LightGBM",
+      "0Hop": 0.4843,
+      "1Hop_Mean": 0.1115,
+      "1Hop_Std": 0.0651,
+      "CV_pct": 58.38,
+      "2Hop_Mean": 0.0398,
+      "Spearman_Decay": -0.9747,
+      "Dose_Smooth_R2": 0.9876
+    },
+    {
+      "Model": "NAGAE_ExpDL",
+      "0Hop": 0.5063,
+      "1Hop_Mean": 0.1022,
+      "1Hop_Std": 0.0523,
+      "CV_pct": 51.14,
+      "2Hop_Mean": 0.0197,
+      "Spearman_Decay": -0.9747,
+      "Dose_Smooth_R2": 1.0
+    },
+    {
+      "Model": "NAGAE_HybridDual",
+      "0Hop": 0.462,
+      "1Hop_Mean": 0.0944,
+      "1Hop_Std": 0.0428,
+      "CV_pct": 45.33,
+      "2Hop_Mean": 0.0276,
+      "Spearman_Decay": -0.9747,
+      "Dose_Smooth_R2": 0.9911
+    }
+  ],
+  "wilcoxon_p": {
+    "vs_LightGBM": 0.0016427,
+    "vs_FTTransformer": 7.5739e-05
+  },
+  "mann_whitney_p": {
+    "ExpDL": 0.0,
+    "LGBM": 1.8987e-109
+  },
+  "asean207_subnational_shock": {
+    "epicenter_units": [
+      "Singapore (SGP.0_1)",
+      "Johor (MYS.1_1)",
+      "Jakarta Raya (IDN.7_1)"
+    ],
+    "ML_LightGBM_1Hop": 0.0,
+    "NAGAE_LGBM_1Hop": 0.1171,
+    "NAGAE_LGBM_2Hop": 0.0292,
+    "NAGAE_ExpDL_1Hop": 0.281,
+    "NAGAE_ExpDL_2Hop": 0.0169,
+    "NAGAE_Hybrid_1Hop": 0.1673,
+    "NAGAE_Hybrid_2Hop": 0.0224,
+    "top_neighbors": [
+      {
+        "unit_id": "IDN.9_1",
+        "name": "Jawa Barat",
+        "country": "Indonesia",
+        "dy_Hybrid": 0.2925
+      },
+      {
+        "unit_id": "IDN.16_1",
+        "name": "Kepulauan Riau",
+        "country": "Indonesia",
+        "dy_Hybrid": 0.2541
+      },
+      {
+        "unit_id": "IDN.4_1",
+        "name": "Banten",
+        "country": "Indonesia",
+        "dy_Hybrid": 0.2357
+      },
+      {
+        "unit_id": "VNM.7_1",
+        "name": "Bà Rịa  Vũng Tàu",
+        "country": "Vietnam",
+        "dy_Hybrid": 0.2122
+      },
+      {
+        "unit_id": "MYS.6_1",
+        "name": "Melaka",
+        "country": "Malaysia",
+        "dy_Hybrid": 0.1991
+      },
+      {
+        "unit_id": "MYS.7_1",
+        "name": "Negeri Sembilan",
+        "country": "Malaysia",
+        "dy_Hybrid": 0.0789
+      },
+      {
+        "unit_id": "MYS.16_1",
+        "name": "Trengganu",
+        "country": "Malaysia",
+        "dy_Hybrid": 0.0605
+      },
+      {
+        "unit_id": "IDN.17_1",
+        "name": "Lampung",
+        "country": "Indonesia",
+        "dy_Hybrid": 0.0605
+      },
+      {
+        "unit_id": "VNM.17_1",
+        "name": "Đồng Nai",
+        "country": "Vietnam",
+        "dy_Hybrid": 0.0545
+      },
+      {
+        "unit_id": "IDN.10_1",
+        "name": "Jawa Tengah",
+        "country": "Indonesia",
+        "dy_Hybrid": 0.0431
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "track": "02_SpatioTemporal_Efek_Waktu (Pure Multi-Year Panel)",
+  "datasets": [
+    {
+      "id": "Indo_Panel_2022_2025",
+      "years": "2022–2025 (Train 2022–24 -> Test 2025)",
+      "rows": 2056,
+      "nodes": 514,
+      "edges": 1070,
+      "target": "tpt (514 Kab/Kota x 4 yrs)"
+    },
+    {
+      "id": "P1_US_Panel_2021_2024",
+      "years": "2021–2024 (Train 2021–23 -> Test 2024)",
+      "rows": 12520,
+      "nodes": 3130,
+      "edges": 9096,
+      "target": "pov_all_pct (3,130 Counties x 4 yrs)"
+    },
+    {
+      "id": "P2_Eurostat_Panel_2022_2025",
+      "years": "2022–2025 (Train 2022–24 -> Test 2025)",
+      "rows": 1012,
+      "nodes": 253,
+      "edges": 563,
+      "target": "unemp (253 NUTS-2 x 4 yrs)"
+    },
+    {
+      "id": "P3_ASEAN_Subnat_Panel_2014_2018",
+      "years": "2014–2018 (Train 2014–17 -> Test 2018)",
+      "rows": 1035,
+      "nodes": 207,
+      "edges": 412,
+      "target": "log_grp_pc_usd_2015 (207 Provinces/States/Nations x 5 yrs)"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "indonesia_twowave_and_xai": {
+    "waves": [
+      {
+        "Wave": "Wave 1 (Immediate t=2024, 1-Hop)",
+        "ML_LightGBM": 0.0,
+        "ST_NAGAE_LGBM": 0.0313,
+        "ST_NAGAE_ExpDL": 0.0304,
+        "ST_NAGAE_Hybrid": 0.0309
+      },
+      {
+        "Wave": "Wave 2 (Carry-Over t=2025, 1-Hop)",
+        "ML_LightGBM": 0.0,
+        "ST_NAGAE_LGBM": 0.0806,
+        "ST_NAGAE_ExpDL": 0.1082,
+        "ST_NAGAE_Hybrid": 0.0916
+      }
+    ],
+    "temporal_shap_groups_pct": {
+      "Local_Xt": 17.74,
+      "Spatial_Zt": 9.08,
+      "Lag_Target_yt_1": 63.98,
+      "Lag_Spatial_Zt_1": 9.2
+    }
+  },
+  "asean207_twowave": [
+    {
+      "Wave": "ASEAN Wave 1 (Immediate t=2017, 1-Hop)",
+      "ML_LightGBM": 0.0,
+      "ST_NAGAE_LGBM": 0.0284,
+      "ST_NAGAE_ExpDL": 0.0722
+    },
+    {
+      "Wave": "ASEAN Wave 2 (Carry-Over t=2018, 1-Hop)",
+      "ML_LightGBM": 0.0,
+      "ST_NAGAE_LGBM": 0.02,
+      "ST_NAGAE_ExpDL": 0.0318
+    }
+  ]
+}

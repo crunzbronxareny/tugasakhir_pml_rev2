@@ -1,0 +1,181 @@
+{
+  "verified_at": "2026-12-06",
+  "all_checks": [
+    {
+      "Track": "01_Spatial",
+      "Dataset": "Indo_2025_Multidomain",
+      "File": "data_indonesia_2025_multidomain.csv",
+      "Rows": 514,
+      "Cols": 40,
+      "Duplicate_Keys": 0,
+      "NaN_Count": 0,
+      "Inf_Count": 0,
+      "Target_Mean": 4.2417,
+      "Target_Std": 1.9184,
+      "Range_Violations": 0,
+      "Status": "PASS"
+    },
+    {
+      "Track": "01_Spatial",
+      "Dataset": "P1_US_Counties_2024",
+      "File": "p1_us_counties_2024.csv",
+      "Rows": 3130,
+      "Cols": 18,
+      "Duplicate_Keys": 0,
+      "NaN_Count": 0,
+      "Inf_Count": 0,
+      "Target_Mean": 14.1097,
+      "Target_Std": 5.4149,
+      "Range_Violations": 0,
+      "Status": "PASS"
+    },
+    {
+      "Track": "01_Spatial",
+      "Dataset": "P2_Eurostat_2024_2025",
+      "File": "p2_eurostat_nuts2_2024_2025.csv",
+      "Rows": 253,
+      "Cols": 12,
+      "Duplicate_Keys": 0,
+      "NaN_Count": 0,
+      "Inf_Count": 0,
+      "Target_Mean": 6.1881,
+      "Target_Std": 3.2106,
+      "Range_Violations": 0,
+      "Status": "PASS"
+    },
+    {
+      "Track": "01_Spatial",
+      "Dataset": "P3_ASEAN_Subnational_2018",
+      "File": "p3_asean_subnational_2018.csv",
+      "Rows": 207,
+      "Cols": 22,
+      "Duplicate_Keys": 0,
+      "NaN_Count": 0,
+      "Inf_Count": 0,
+      "Target_Mean": 8.1032,
+      "Target_Std": 0.7251,
+      "Range_Violations": 0,
+      "Status": "PASS"
+    },
+    {
+      "Track": "02_SpatioTemporal",
+      "Dataset": "Indo_Panel_2022_2025",
+      "File": "panel_indonesia_2022_2025_multidomain_long.csv",
+      "Rows": 2056,
+      "Cols": 38,
+      "Duplicate_Keys": 0,
+      "NaN_Count": 0,
+      "Inf_Count": 0,
+      "Target_Mean": 4.3783,
+      "Target_Std": 2.1166,
+      "Range_Violations": 0,
+      "Status": "PASS"
+    },
+    {
+      "Track": "02_SpatioTemporal",
+      "Dataset": "P1_US_Panel_2021_2024",
+      "File": "p1_us_counties_2021_2024_panel.csv",
+      "Rows": 12520,
+      "Cols": 14,
+      "Duplicate_Keys": 0,
+      "NaN_Count": 0,
+      "Inf_Count": 0,
+      "Target_Mean": 14.4615,
+      "Target_Std": 5.5542,
+      "Range_Violations": 0,
+      "Status": "PASS"
+    },
+    {
+      "Track": "02_SpatioTemporal",
+      "Dataset": "P2_Eurostat_Panel_2022_2025",
+      "File": "p2_eurostat_nuts2_2022_2025_panel.csv",
+      "Rows": 1012,
+      "Cols": 12,
+      "Duplicate_Keys": 0,
+      "NaN_Count": 0,
+      "Inf_Count": 0,
+      "Target_Mean": 6.3816,
+      "Target_Std": 3.8284,
+      "Range_Violations": 0,
+      "Status": "PASS"
+    },
+    {
+      "Track": "02_SpatioTemporal",
+      "Dataset": "P3_ASEAN_Subnat_Panel_2014_2018",
+      "File": "p3_asean_subnational_2014_2018_panel.csv",
+      "Rows": 1035,
+      "Cols": 22,
+      "Duplicate_Keys": 0,
+      "NaN_Count": 0,
+      "Inf_Count": 0,
+      "Target_Mean": 8.021,
+      "Target_Std": 0.7423,
+      "Range_Violations": 0,
+      "Status": "PASS"
+    },
+    {
+      "Graph_Check": {
+        "Track": "Shared",
+        "Graph": "Indonesia_514_Hybrid",
+        "Nodes_Connected": 514,
+        "Expected_Nodes": 514,
+        "Unique_Edges": 1070,
+        "Self_Loops": 0,
+        "Isolated_Nodes": 0,
+        "Connected_Components": 4,
+        "Min_Deg": 1,
+        "Mean_Deg": 4.16,
+        "Max_Deg": 11,
+        "Status": "PASS"
+      }
+    },
+    {
+      "Graph_Check": {
+        "Track": "Shared",
+        "Graph": "US_Counties_3130_Hybrid",
+        "Nodes_Connected": 3130,
+        "Expected_Nodes": 3130,
+        "Unique_Edges": 9096,
+        "Self_Loops": 0,
+        "Isolated_Nodes": 0,
+        "Connected_Components": 4,
+        "Min_Deg": 1,
+        "Mean_Deg": 5.81,
+        "Max_Deg": 14,
+        "Status": "PASS"
+      }
+    },
+    {
+      "Graph_Check": {
+        "Track": "Shared",
+        "Graph": "Eurostat_253_Hybrid",
+        "Nodes_Connected": 253,
+        "Expected_Nodes": 253,
+        "Unique_Edges": 563,
+        "Self_Loops": 0,
+        "Isolated_Nodes": 0,
+        "Connected_Components": 4,
+        "Min_Deg": 1,
+        "Mean_Deg": 4.45,
+        "Max_Deg": 10,
+        "Status": "PASS"
+      }
+    },
+    {
+      "Graph_Check": {
+        "Track": "Shared",
+        "Graph": "ASEAN_Subnational_207_Hybrid",
+        "Nodes_Connected": 207,
+        "Expected_Nodes": 207,
+        "Unique_Edges": 412,
+        "Self_Loops": 0,
+        "Isolated_Nodes": 0,
+        "Connected_Components": 1,
+        "Min_Deg": 1,
+        "Mean_Deg": 3.98,
+        "Max_Deg": 9,
+        "Status": "PASS"
+      }
+    }
+  ]
+}

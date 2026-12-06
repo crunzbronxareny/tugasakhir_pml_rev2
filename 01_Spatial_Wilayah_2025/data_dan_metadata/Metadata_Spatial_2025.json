@@ -1,0 +1,41 @@
+{
+  "track": "01_Spatial_Wilayah_2025 (Pure Cross-Sectional Latest Year)",
+  "datasets": [
+    {
+      "id": "Indo_2025_Multidomain",
+      "year": "2025",
+      "source": "DJPK APBD p=12 + 11 BPS Multidomain Tables",
+      "nodes": 514,
+      "edges": 1070,
+      "features": 25,
+      "target": "tpt (Open Unemployment Rate 2025, %)"
+    },
+    {
+      "id": "P1_US_Counties_2024",
+      "year": "2024 (Growth 2020-2024)",
+      "source": "US Census Bureau SAIPE 2024 + Pop Estimates",
+      "nodes": 3130,
+      "edges": 9096,
+      "features": 7,
+      "target": "pov_all_pct_2024 (County Poverty Rate 2024, %)"
+    },
+    {
+      "id": "P2_Eurostat_2024_2025",
+      "year": "2024–2025 (Target 2025)",
+      "source": "Eurostat REST API + GISCO NUTS-2",
+      "nodes": 253,
+      "edges": 563,
+      "features": 4,
+      "target": "unemp_2025 (Regional Unemployment 2025, %)"
+    },
+    {
+      "id": "P3_ASEAN_Subnational_2018",
+      "year": "2018 (Latest Balanced ADM1)",
+      "source": "DOSE v2.11 (IDN 32, MYS 15, THA 77, PHL 17, VNM 63) + WB WDI (SGP, BRN, TLS 1 unit each) + GADM 4.1",
+      "nodes": 207,
+      "edges": 412,
+      "features": 8,
+      "target": "log_grp_pc_usd_2015 (Log Real GRP/capita)"
+    }
+  ]
+}

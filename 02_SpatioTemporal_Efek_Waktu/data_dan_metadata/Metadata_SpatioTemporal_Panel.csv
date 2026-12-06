@@ -1,0 +1,5 @@
+id,years,rows,nodes,edges,target
+Indo_Panel_2022_2025,2022–2025 (Train 2022–24 -> Test 2025),2056,514,1070,tpt (514 Kab/Kota x 4 yrs)
+P1_US_Panel_2021_2024,2021–2024 (Train 2021–23 -> Test 2024),12520,3130,9096,"pov_all_pct (3,130 Counties x 4 yrs)"
+P2_Eurostat_Panel_2022_2025,2022–2025 (Train 2022–24 -> Test 2025),1012,253,563,unemp (253 NUTS-2 x 4 yrs)
+P3_ASEAN_Subnat_Panel_2014_2018,2014–2018 (Train 2014–17 -> Test 2018),1035,207,412,log_grp_pc_usd_2015 (207 Provinces/States/Nations x 5 yrs)

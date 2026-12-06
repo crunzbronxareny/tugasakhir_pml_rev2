@@ -1,0 +1,12 @@
+numpy
+pandas
+scipy
+scikit-learn
+torch
+torch-geometric
+lightgbm
+xgboost
+libpysal
+esda
+shap
+matplotlib
