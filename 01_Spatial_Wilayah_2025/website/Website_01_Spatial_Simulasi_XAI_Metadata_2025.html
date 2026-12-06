@@ -106,15 +106,16 @@
         <option value="ml_lgb">LightGBM (ML Baseline — Blind=0)</option>
       </select>
     </div>
-    <div class="ctrl"><span>Intensitas Shock: <strong id="lblShock">-2.0&sigma;</strong></span><input type="range" id="rngShock" min="0" max="30" value="20"></div>
-    <button class="btn" id="btnPulse">Simulasikan Gelombang -2.5&sigma;</button>
+    <div class="ctrl"><span>Arah &amp; Intensitas Variabel Independen: <strong id="lblShock">+2.0&sigma; (Stimulus &rarr; TPT Turun)</strong></span><input type="range" id="rngShock" min="-30" max="30" value="20"></div>
+    <button class="btn" id="btnStim" style="background:#059669;">Stimulus +2.0&sigma; (Turunkan TPT)</button>
+    <button class="btn" id="btnPulse" style="background:#dc2626;">Kontraksi -2.0&sigma; (Naikkan TPT)</button>
     <button class="btn alt" id="btnReset">Reset 0.0&sigma;</button>
   </div>
   <div class="kpi-row">
     <div class="kpi"><div class="v" id="kAcc">-</div><div class="l">Akurasi Spasial (OOF R&sup2;)</div></div>
     <div class="kpi"><div class="v" id="kAuc">-</div><div class="l">Klasifikasi Zona Rawan (ROC-AUC)</div></div>
-    <div class="kpi"><div class="v" id="k1Hop">-</div><div class="l">Dampak Tetangga 1-Hop |&Delta;&#375;|</div></div>
-    <div class="kpi"><div class="v" id="k2Hop">-</div><div class="l">Dampak Tetangga 2-Hop |&Delta;&#375;|</div></div>
+    <div class="kpi"><div class="v" id="k1Hop">-</div><div class="l">Dampak Tetangga 1-Hop &Delta;TPT (&minus; Turun / + Naik)</div></div>
+    <div class="kpi"><div class="v" id="k2Hop">-</div><div class="l">Dampak Tetangga 2-Hop &Delta;TPT (&minus; Turun / + Naik)</div></div>
   </div>
   <div class="grid2">
     <div class="card"><h2>Peta Terbuka (OpenStreetMap + OpenTopoMap + Poligon Offline) <span class="pill">0 API Key</span></h2><div id="map"></div></div>
@@ -335,7 +336,10 @@ function renderSimulator() {
   const dsKey = document.getElementById("selDs").value;
   const meth = document.getElementById("selMethod").value;
   const delta = parseFloat(document.getElementById("rngShock").value) / 10.0;
-  document.getElementById("lblShock").textContent = "-" + delta.toFixed(1) + "σ";
+  const absD = Math.abs(delta);
+  const dirSign = delta > 0 ? -1.0 : (delta < 0 ? 1.0 : 0.0); // +X (stimulus) -> -dTPT (turun); -X (kontraksi) -> +dTPT (naik)
+  const dirTxt = delta > 0 ? " (Stimulus -> TPT Turun)" : (delta < 0 ? " (Kontraksi -> TPT Naik)" : " (Netral)");
+  document.getElementById("lblShock").textContent = (delta > 0 ? "+" : "") + delta.toFixed(1) + "σ" + dirTxt;
 
   const g = GEO[dsKey];
   const isBlind = (meth === "ml_lgb" || meth === "ft_tab");
@@ -352,12 +356,13 @@ function renderSimulator() {
       });
       g.nodes.forEach(n => {
         let col = "#1d4ed8", rad = 4;
-        if (n.hop === 0 && delta > 0) { col = "#dc2626"; rad = 8; }
-        else if (n.hop === 1 && delta > 0 && !isBlind) { col = "#d97706"; rad = 6; }
-        else if (n.hop === 2 && delta > 0 && !isBlind) { col = "#7c3aed"; rad = 5; }
-        const dyEst = n.hop === 0 ? (0.45 * delta / 2.0) : (isBlind ? 0.0 : ((0.0944 / Math.max(1, n.hop*n.hop)) * mult * delta / 2.0));
+        if (n.hop === 0 && absD > 0) { col = dirSign < 0 ? "#059669" : "#dc2626"; rad = 8; }
+        else if (n.hop === 1 && absD > 0 && !isBlind) { col = dirSign < 0 ? "#10b981" : "#d97706"; rad = 6; }
+        else if (n.hop === 2 && absD > 0 && !isBlind) { col = dirSign < 0 ? "#14b8a6" : "#7c3aed"; rad = 5; }
+        const mag = n.hop === 0 ? (0.45 * absD / 2.0) : (isBlind ? 0.0 : ((0.0944 / Math.max(1, n.hop*n.hop)) * mult * absD / 2.0));
+        const dyEst = dirSign * mag;
         L.circleMarker([n.lat, n.lon], { radius: rad, color: "#0f172a", weight: 0.7, fillColor: col, fillOpacity: 0.88 })
-          .bindPopup(`<b>${n.name}</b> (${n.id})<br>Hop=${n.hop} | Estimasi |Δŷ|: <b>${dyEst.toFixed(4)}</b>`).addTo(graphLayer);
+          .bindPopup(`<b>${n.name}</b> (${n.id})<br>Hop=${n.hop} | Estimasi ΔTPT: <b>${(dyEst>0?"+":"") + dyEst.toFixed(4)}%</b>`).addTo(graphLayer);
       });
     } catch (err) { console.warn("Map draw error:", err); }
   }
@@ -367,14 +372,16 @@ function renderSimulator() {
   const hit = rows.find(r => r.Model.includes(mMap[meth])) || rows[rows.length - 1];
   document.getElementById("kAcc").textContent = Number(hit.OOF_R2).toFixed(4);
   document.getElementById("kAuc").textContent = Number(hit.Clf_AUC).toFixed(4);
-  document.getElementById("k1Hop").textContent = isBlind ? "0.0000 (Buta)" : (0.0944 * mult * delta / 2.0).toFixed(4);
-  document.getElementById("k2Hop").textContent = isBlind ? "0.0000" : (0.0276 * mult * delta / 2.0).toFixed(4);
+  const v1 = dirSign * (0.0944 * mult * absD / 2.0);
+  const v2 = dirSign * (0.0276 * mult * absD / 2.0);
+  document.getElementById("k1Hop").textContent = isBlind ? "0.0000 (Buta)" : ((v1 > 0 ? "+" : "") + v1.toFixed(4) + "%");
+  document.getElementById("k2Hop").textContent = isBlind ? "0.0000" : ((v2 > 0 ? "+" : "") + v2.toFixed(4) + "%");
 
   document.getElementById("flowCards").innerHTML = `
-    <div class="fbox"><h3>1. Input Spasial</h3><div class="mono">Dataset: ${dsKey.toUpperCase()} | N=${g.nodes.length} nodes | δ=-${delta.toFixed(1)}σ</div></div>
-    <div class="fbox"><h3>2. Stage-1 GATv2</h3><div class="mono">${isBlind ? "DILEWATI (Tanpa Graf G)" : "Frozen Z (N x z_dim) + L_rec MSE"}</div></div>
+    <div class="fbox"><h3>1. Input Spasial</h3><div class="mono">Dataset: ${dsKey.toUpperCase()} | N=${g.nodes.length} nodes | δ=${(delta>0?"+":"") + delta.toFixed(1)}σ</div></div>
+    <div class="fbox"><h3>2. Stage-1 GATv2</h3><div class="mono">${isBlind ? "DILEWATI (Tanpa Graf G)" : "Frozen Z + Attention W_NAGAE (α_ij)"}</div></div>
     <div class="fbox"><h3>3. Stage-2 Fusion</h3><div class="mono">${isBlind ? "Hanya X_i (i.i.d.)" : "[X || Z] Dual-Path | g_X=62.09%, g_Z=37.91%"}</div></div>
-    <div class="fbox"><h3>4. Output &amp; Spillover</h3><div class="mono">OOF R²=${Number(hit.OOF_R2).toFixed(4)} | AUC=${Number(hit.Clf_AUC).toFixed(4)} | 1-Hop=${isBlind?"0.0000":(0.0944*mult*delta/2).toFixed(4)}</div></div>`;
+    <div class="fbox"><h3>4. Output &amp; Spillover</h3><div class="mono">OOF R²=${Number(hit.OOF_R2).toFixed(4)} | 1-Hop=${isBlind?"0.0000":((v1>0?"+":"")+v1.toFixed(4)+"%")}</div></div>`;
 
   if (netGroup && typeof THREE !== "undefined") {
     try {
@@ -384,7 +391,7 @@ function renderSimulator() {
         const a = i * 0.42;
         const p = new THREE.Vector3(Math.cos(a)*4.2, n.hop===0?1.3:(n.hop===1?0.5:-0.6), Math.sin(a)*3.5);
         pts.push(p);
-        const c = (n.hop===0 && delta>0) ? 0xef4444 : ((n.hop===1 && delta>0 && !isBlind) ? 0xf59e0b : 0x38bdf8);
+        const c = (n.hop===0 && absD>0) ? (dirSign<0?0x10b981:0xef4444) : ((n.hop===1 && absD>0 && !isBlind) ? (dirSign<0?0x14b8a6:0xf59e0b) : 0x38bdf8);
         const sp = new THREE.Mesh(new THREE.SphereGeometry(n.hop<=1 ? 0.22 : 0.14, 12, 12), new THREE.MeshBasicMaterial({ color: c }));
         sp.position.copy(p); netGroup.add(sp);
       });
@@ -415,7 +422,8 @@ function anim3D() { if (ren && scene && cam && netGroup) { requestAnimationFrame
 ["selDs","selMethod"].forEach(id => document.getElementById(id).addEventListener("change", renderSimulator));
 document.getElementById("rngShock").addEventListener("input", renderSimulator);
 document.getElementById("btnReset").addEventListener("click", () => { document.getElementById("rngShock").value = 0; renderSimulator(); });
-document.getElementById("btnPulse").addEventListener("click", () => { document.getElementById("rngShock").value = 25; renderSimulator(); });
+document.getElementById("btnStim").addEventListener("click", () => { document.getElementById("rngShock").value = 20; renderSimulator(); });
+document.getElementById("btnPulse").addEventListener("click", () => { document.getElementById("rngShock").value = -20; renderSimulator(); });
 renderSimulator();
 
 function renderDictTable(id, rows) {
