@@ -1,0 +1,9 @@
+ID,Wilayah Industri,TPT_2025,Jml_Tetangga_1Hop,0Hop_Delta,1Hop_Mean_Delta,2Hop_Mean_Delta,ML_LightGBM_Spillover,Tetangga_Paling_Terdampak
+3215,Karawang (Jabar),8.375,4,0.2258,0.0943,0.0356,0.0,SUBANG (0.1229)
+3324,Kendal (Ind. Jateng),4.665,5,1.6783,0.0482,0.0121,0.0,SEMARANG (0.0793)
+3374,Semarang (Ind. Jateng),5.7,3,2.0873,0.0612,0.0074,0.0,SEMARANG (0.1143)
+2171,Batam (Kepri),7.825,7,0.1802,0.0914,0.0356,0.0,KARIMUN (0.2518)
+1275,Medan (Sumut),8.02,2,0.3374,0.0179,0.0127,0.0,DELI SERDANG (0.0203)
+6371,Banjarmasin (Kalsel),6.365,3,0.5302,0.1344,0.0441,0.0,BARITO KUALA (0.2112)
+3578,Surabaya (Jatim),4.845,10,0.9659,0.0134,0.0166,0.0,KUPANG (0.0470)
+7371,Makassar (Sulsel),9.44,7,0.8144,0.0407,0.0299,0.0,AMBON (0.0988)
