@@ -1,8 +1,8 @@
 Hub,1Hop_Count,2Hop_Count,0Hop_Signed_Delta,1Hop_Signed_Mean,2Hop_Signed_Mean,Top_Affected_Neighbor,Faktor_Pemicu_Spillover
-Karawang (Jawa Barat),4,14,0.3247,0.0232,0.0,JAKARTA TIMUR (-0.1207),Shock EPR/PAD/Ind/BelMod/LPE (-2SD) -> Propagasi Laten Z_11 (ΔSHAP=0.019)
-Industri Jawa Tengah (Kendal & Semarang),5,11,2.1322,-0.0685,0.0048,BATANG (-0.3821),Shock EPR/PAD/Ind/BelMod/LPE (-2SD) -> Propagasi Laten Z_8 (ΔSHAP=0.044)
-Batam (Kepulauan Riau),7,10,0.9638,0.2715,-0.0253,TANJUNG PINANG (+0.6027),Shock EPR/PAD/Ind/BelMod/LPE (-2SD) -> Propagasi Laten Z_6 (ΔSHAP=0.062)
-Medan (Sumatera Utara),2,11,0.6993,0.0935,0.0283,B A T A M (+0.5416),Shock EPR/PAD/Ind/BelMod/LPE (-2SD) -> Propagasi Laten Z_11 (ΔSHAP=0.158)
-Banjarmasin (Kalimantan Selatan),3,18,2.0638,0.0415,0.0227,BANJAR BARU (+0.2660),Shock EPR/PAD/Ind/BelMod/LPE (-2SD) -> Propagasi Laten Z_6 (ΔSHAP=0.043)
-Surabaya (Jawa Timur),10,31,2.7527,-0.0255,-0.0124,SORONG (-0.2967),Shock EPR/PAD/Ind/BelMod/LPE (-2SD) -> Propagasi Laten Z_8 (ΔSHAP=0.039)
-Makassar (Sulawesi Selatan),7,26,-0.1236,0.0788,0.0084,BAUBAU (+0.9152),Shock EPR/PAD/Ind/BelMod/LPE (-2SD) -> Propagasi Laten Z_3 (ΔSHAP=0.050)
+Karawang (Jawa Barat),4,14,0.327,0.0219,0.0017,BEKASI (+0.0488),"Homogeneous NAGAE-Weighted (rho=0.25, W=GATv2 alpha_ij) | Z_11 (ΔSHAP=0.019)"
+Industri Jawa Tengah (Kendal & Semarang),5,11,2.1842,0.0075,0.0007,SEMARANG (+0.0245),"Homogeneous NAGAE-Weighted (rho=0.25, W=GATv2 alpha_ij) | Z_8 (ΔSHAP=0.044)"
+Batam (Kepulauan Riau),7,10,0.9757,0.1047,0.0011,KARIMUN (+0.2439),"Homogeneous NAGAE-Weighted (rho=0.25, W=GATv2 alpha_ij) | Z_6 (ΔSHAP=0.062)"
+Medan (Sumatera Utara),2,11,0.7266,0.1143,0.0135,B A T A M (+0.1195),"Homogeneous NAGAE-Weighted (rho=0.25, W=GATv2 alpha_ij) | Z_11 (ΔSHAP=0.158)"
+Banjarmasin (Kalimantan Selatan),3,18,2.0673,0.0099,0.0009,SURABAYA (+0.0187),"Homogeneous NAGAE-Weighted (rho=0.25, W=GATv2 alpha_ij) | Z_6 (ΔSHAP=0.043)"
+Surabaya (Jawa Timur),10,31,2.7636,0.2573,0.0327,JAYAPURA (+0.6527),"Homogeneous NAGAE-Weighted (rho=0.25, W=GATv2 alpha_ij) | Z_8 (ΔSHAP=0.039)"
+Makassar (Sulawesi Selatan),7,26,0.1245,0.0052,0.0003,AMBON (+0.0202),"Homogeneous NAGAE-Weighted (rho=0.25, W=GATv2 alpha_ij) | Z_3 (ΔSHAP=0.050)"

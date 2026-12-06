@@ -1,8 +1,8 @@
-Wilayah Industri,1Hop_Count,Wave1_2024_Signed,Wave2_2025_Signed,Top_Affected_Wave2,Pemicu_Gelombang
-Karawang (Jawa Barat),4,-0.0175,0.063,BEKASI (+0.1231),Wave 1: Z_2024 (EPR/PAD/Ind/BelMod/LPE) -> Wave 2: Inersia y_24 + Z_24
-Industri Jawa Tengah (Kendal & Semarang),5,0.0227,0.0119,BATANG (+0.0820),Wave 1: Z_2024 (EPR/PAD/Ind/BelMod/LPE) -> Wave 2: Inersia y_24 + Z_24
-Batam (Kepulauan Riau),7,0.0247,0.0372,MEDAN (+0.3468),Wave 1: Z_2024 (EPR/PAD/Ind/BelMod/LPE) -> Wave 2: Inersia y_24 + Z_24
-Medan (Sumatera Utara),2,0.1645,0.1004,B A T A M (+0.1572),Wave 1: Z_2024 (EPR/PAD/Ind/BelMod/LPE) -> Wave 2: Inersia y_24 + Z_24
-Banjarmasin (Kalimantan Selatan),3,-0.012,-0.0199,BANJAR (-0.0835),Wave 1: Z_2024 (EPR/PAD/Ind/BelMod/LPE) -> Wave 2: Inersia y_24 + Z_24
-Surabaya (Jawa Timur),10,0.0032,0.0158,SIDOARJO (+0.0908),Wave 1: Z_2024 (EPR/PAD/Ind/BelMod/LPE) -> Wave 2: Inersia y_24 + Z_24
-Makassar (Sulawesi Selatan),7,0.0012,0.0648,GOWA (+0.1730),Wave 1: Z_2024 (EPR/PAD/Ind/BelMod/LPE) -> Wave 2: Inersia y_24 + Z_24
+Wilayah Industri,1Hop_Count,Wave1_2024_Homog,Wave2_2025_Homog,Top_Affected_Wave2,Pemicu_Gelombang
+Karawang (Jawa Barat),4,0.129,0.2152,BEKASI (+0.3700),Homog NAGAE (W=GATv2 α_ij): Wave 1 (I-ρW)^-1 -> Wave 2 (Inersia 0.64 + W_NAGAE 0.36)
+Industri Jawa Tengah (Kendal & Semarang),5,0.2329,0.3885,TEMANGGUNG (+0.5686),Homog NAGAE (W=GATv2 α_ij): Wave 1 (I-ρW)^-1 -> Wave 2 (Inersia 0.64 + W_NAGAE 0.36)
+Batam (Kepulauan Riau),7,0.2171,0.3622,KARIMUN (+0.7647),Homog NAGAE (W=GATv2 α_ij): Wave 1 (I-ρW)^-1 -> Wave 2 (Inersia 0.64 + W_NAGAE 0.36)
+Medan (Sumatera Utara),2,0.2775,0.463,B A T A M (+0.4694),Homog NAGAE (W=GATv2 α_ij): Wave 1 (I-ρW)^-1 -> Wave 2 (Inersia 0.64 + W_NAGAE 0.36)
+Banjarmasin (Kalimantan Selatan),3,0.037,0.0617,BARITO KUALA (+0.1017),Homog NAGAE (W=GATv2 α_ij): Wave 1 (I-ρW)^-1 -> Wave 2 (Inersia 0.64 + W_NAGAE 0.36)
+Surabaya (Jawa Timur),10,0.2034,0.3394,JAYAPURA (+0.7031),Homog NAGAE (W=GATv2 α_ij): Wave 1 (I-ρW)^-1 -> Wave 2 (Inersia 0.64 + W_NAGAE 0.36)
+Makassar (Sulawesi Selatan),7,0.0325,0.0542,TAKALAR (+0.0968),Homog NAGAE (W=GATv2 α_ij): Wave 1 (I-ρW)^-1 -> Wave 2 (Inersia 0.64 + W_NAGAE 0.36)
