@@ -47,6 +47,21 @@
   .pill { font-size:0.72rem; padding:3px 9px; border-radius:999px; font-weight:700; background:#e0e7ff; color:#1e3a8a; }
   .pill.win { background:#dcfce7; color:#065f46; }
   .svg-box svg { width:100%; height:auto; max-height:680px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; }
+
+  .wb-tabs { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 12px; border-bottom:2px solid #cbd5e1; padding-bottom:10px; }
+  .wb-btn { padding:8px 13px; border:1px solid #cbd5e1; border-radius:8px; background:#f8fafc; font-weight:700; font-size:0.8rem; cursor:pointer; color:#0f2240; }
+  .wb-btn.active { background:#0f2240; color:#fff; border-color:#0f2240; }
+  .wb-pane { display:none; gap:12px; }
+  .wb-pane.active { display:grid; }
+  .wb-sec { border:1px solid #cbd5e1; border-radius:10px; padding:12px 14px; background:#f8fafc; font-size:0.82rem; line-height:1.5; }
+  .wb-sec.hl { background:#f0fdf4; border-color:#10b981; }
+  .wb-sec h4 { margin:0 0 7px; font-size:0.9rem; color:#0f2240; display:flex; justify-content:space-between; align-items:center; }
+  .wb-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:960px) { .wb-grid2 { grid-template-columns:1fr; } }
+  .wb-svg { width:100%; overflow-x:auto; background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:8px; text-align:center; }
+  .wb-svg svg { max-width:100%; height:auto; }
+  .calc-step { background:#fff; border-left:4px solid #1d4ed8; padding:8px 11px; border-radius:6px; margin:6px 0; border-top:1px solid #e2e8f0; border-right:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0; }
+  .calc-step b { color:#0f2240; }
 </style>
 </head>
 <body>
@@ -59,6 +74,7 @@
   <button class="ntab" onclick="openTab('tab-bench',this)">2. Benchmark OOT (Struct vs 1-Yr Lag vs Temporal GRU)</button>
   <button class="ntab" onclick="openTab('tab-xai',this)">3. Temporal TreeSHAP &amp; Arsitektur Kausal SVG</button>
   <button class="ntab" onclick="openTab('tab-meta',this)">4. Metadata Panel, Verifikasi Forensik &amp; Lintasan Waktu</button>
+  <button class="ntab" onclick="openTab('tab-narrative',this)">5. Narasi Analisis, Contoh Data &amp; Keterbatasan</button>
 </div>
 <div id="jsErrorBanner" style="display:none;max-width:1460px;margin:10px auto;padding:10px 14px;background:#fee2e2;color:#991b1b;border:1px solid #ef4444;border-radius:8px;font-weight:700;"></div>
 
@@ -156,6 +172,50 @@
     <div class="grid2" style="margin-top:12px;">
       <div><h3 style="font-size:0.92rem;">Lintasan Panel Indonesia 2022–2025 (Koridor Industri)</h3><div class="tbl-wrap" id="tblInPan"></div></div>
       <div><h3 style="font-size:0.92rem;">Lintasan Panel ASEAN-207 2014–2018 (Malaka&ndash;Jawa Hub)</h3><div class="tbl-wrap" id="tblAsPan"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="tab-narrative" class="pane">
+  
+  <div class="card" style="border-left:5px solid #0f766e;background:#f8fafc;">
+    <h2>Narasi Contoh Analisis Spatio-Temporal Kausal (Studi Kasus Transisi 2022&ndash;2024 &rarr; OOT 2025)</h2>
+    <p style="font-size:0.86rem;line-height:1.6;color:#1e293b;margin:4px 0 8px;">
+      Dalam analisis multi-tahun, kesalahan paling sering terjadi adalah <b>kebocoran masa depan (<i>future leakage</i>)</b>, misalnya memakai rata-rata data tahun 2025 untuk menormalkan data 2022–2024 atau menghubungkan sisi graf dari 2025 ke 2024. Pada skema <b>ST-NAGAE Kausal</b>, seluruh statistik penskalaan dan bobot <i>Shared Stage-1 GATv2 Encoder</i> hanya dilatih pada data historis <b>2022–2024</b>, lalu dibekukan untuk memproyeksikan tahun uji masa depan <b>2025 (<i>Out-of-Time / OOT</i>)</b>.
+    </p>
+    <div class="wb-grid2">
+      <div class="calc-step"><b>Mengapa Ada Mode Structural vs Mode 1-Year Lag?</b><br>
+      Pada <b>Mode A (Structural Only)</b>, model menebak TPT 2025 hanya dari kondisi struktural 2025 <code>[X~_25 || Z_25]</code> tanpa melihat TPT 2024 (<code>OOT R&sup2; = 0,6435</code>). Pada <b>Mode B (1-Year Lag)</b>, model menambahkan memori tahun lalu <code>[y_24 || Z_24]</code> menjadi <code>54</code> kolom sehingga akurasi melonjak tajam ke <code>OOT R&sup2; = 0,8779</code> (dan <code>0,9604</code> pada ASEAN-207). TreeSHAP mengonfirmasi bahwa <b>63,98%</b> variasi masa depan didorong inersia TPT tahun lalu <code>y_(t-1)</code>, sedangkan sisanya berasal dari fundamental lokal <code>X_t</code> (<code>17,74%</code>) dan spillover spasial <code>Z_t + Z_(t-1)</code> (<code>18,28%</code>).</div>
+      <div class="calc-step"><b>Analisis Gelombang Ganda (Wave 1 &rarr; Wave 2):</b><br>
+      Misalkan kawasan industri Karawang&ndash;Bekasi mengalami guncangan pada tahun 2024 (<code>-2,2&sigma;</code>). Pada <b>Gelombang 1 (2024)</b>, perubahan kondisi tersebut langsung mengubah vektor laten <code>Z'_24</code> dan menggeser prediksi tetangga 1-hop sebesar <code>+0,031%</code>. Perubahan TPT tetangga pada akhir 2024 (<code>y'_24</code>) bersama <code>Z'_24</code> kemudian ikut masuk sebagai input lag ke tahun 2025, memicu <b>Gelombang 2 (<i>Carry-Over</i> 2025)</b> yang lebih besar (<code>+0,081% s/d +0,108%</code>). Ini membuktikan perlunya intervensi penyangga (bantuan fiskal/pelatihan kerja) tidak hanya di tahun krisis, tetapi juga satu tahun setelahnya.</div>
+    </div>
+  </div>
+  <div class="card"><div class="wb-sec hl" style="margin-top:10px;"><h4>Contoh Dataset Panel Nyata (2024 &rarr; 2025 OOT): Input &rarr; Shared Laten Z_t &amp; Z_t-1 &rarr; Joint 54-Kolom &rarr; Output 2025</h4><div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:0.76rem;"><thead><tr style="background:#0f2240;color:#fff;"><th>Wilayah</th><th>1. Target Panel (y_24 &rarr; y_25)</th><th>2. Laten 2024 (Z_t-1)</th><th>3. Laten 2025 (Z_t)</th><th>4. Joint Temporal H_25</th><th>5. Output Prediksi OOT 2025</th></tr></thead><tbody><tr><td><b>3215 KARAWANG</b></td><td>TPT 2024=<code>8.355%</code> &rarr; TPT 2025=<b>8.375%</b></td><td>Z_24: <code>[-0.87, 0.467, 0.192, ...]</code></td><td>Z_25: <code>[-0.831, 0.409, 0.211, ...]</code></td><td><code>[X~_25 (21) || Z_25 (16) || y_24 (1) || Z_24 (16)]</code> = <b>54 kol</b></td><td>Struct (tanpa y_24): <code>8.121%</code> | 1-Yr Lag: <b>7.324%</b></td></tr><tr><td><b>3216 BEKASI</b></td><td>TPT 2024=<code>8.645%</code> &rarr; TPT 2025=<b>9.255%</b></td><td>Z_24: <code>[-0.904, 0.424, 0.28, ...]</code></td><td>Z_25: <code>[-0.907, 0.376, 0.293, ...]</code></td><td><code>[X~_25 (21) || Z_25 (16) || y_24 (1) || Z_24 (16)]</code> = <b>54 kol</b></td><td>Struct (tanpa y_24): <code>8.291%</code> | 1-Yr Lag: <b>7.796%</b></td></tr><tr><td><b>3214 PURWAKARTA</b></td><td>TPT 2024=<code>6.775%</code> &rarr; TPT 2025=<b>7.3%</b></td><td>Z_24: <code>[0.675, 0.428, 0.746, ...]</code></td><td>Z_25: <code>[0.868, 0.352, 0.715, ...]</code></td><td><code>[X~_25 (21) || Z_25 (16) || y_24 (1) || Z_24 (16)]</code> = <b>54 kol</b></td><td>Struct (tanpa y_24): <code>7.255%</code> | 1-Yr Lag: <b>6.05%</b></td></tr><tr><td><b>3213 SUBANG</b></td><td>TPT 2024=<code>6.87%</code> &rarr; TPT 2025=<b>6.435%</b></td><td>Z_24: <code>[0.068, 0.2, 0.993, ...]</code></td><td>Z_25: <code>[0.128, 0.251, 1.045, ...]</code></td><td><code>[X~_25 (21) || Z_25 (16) || y_24 (1) || Z_24 (16)]</code> = <b>54 kol</b></td><td>Struct (tanpa y_24): <code>6.91%</code> | 1-Yr Lag: <b>5.957%</b></td></tr></tbody></table></div></div></div>
+  
+  <div class="card" id="limitationsCard" style="border-left:5px solid #b45309;background:#fffbeb;">
+    <h2>Keterbatasan Penelitian, Kelemahan Model/Data, dan Saran Penelitian Lebih Lanjut <span class="pill" style="background:#fef3c7;color:#92400e;">Evaluasi Kritis</span></h2>
+    <div class="wb-grid2">
+      <div class="calc-step" style="border-left-color:#dc2626;">
+        <b>1. Keterbatasan Data &amp; Granularitas:</b><br>
+        &bull; <b>Resolusi Waktu Tahunan:</b> Indikator BPS (TPT, IKK, penduduk bekerja, APBD) dan panel pembanding (US SAIPE, Eurostat, ASEAN-207) tersedia secara tahunan, sehingga guncangan ekonomi berfrekuensi tinggi (bulanan/kuartalan, mis. PHK musiman) belum tertangkap.<br>
+        &bull; <b>Keselarasan Tahun Benchmark ASEAN-207:</b> Data subnasional DOSE v2.11 pada tingkat provinsi untuk negara ASEAN berakhir di tahun <code>2018</code> (sedangkan Indonesia <code>2022–2025</code>, US <code>2021–2024</code>, Eurostat <code>2022–2025</code>); unit negara kecil (Singapura, Brunei, Timor-Leste) diperlakukan sebagai 1 simpul agregat.
+      </div>
+      <div class="calc-step" style="border-left-color:#d97706;">
+        <b>2. Kelemahan Struktur Graf &amp; Bobot Sisi:</b><br>
+        &bull; <b>Graf Statis Tanpa Arus Riil:</b> Sisi graf hibrida dibentuk dari keterhubungan darat (Queen contiguity) dan jembatan maritim/konektivitas jarak (<code>1.070</code> sisi Indonesia, <code>412</code> sisi ASEAN-207), belum menggunakan matriks arus komuter harian, volume logistik pelabuhan, atau rantai pasok input-output antar-kabupaten.<br>
+        &bull; <b>Sensitivitas Skala Kecil pada E2E GNN:</b> Pada jumlah simpul terbatas (<code>N=514</code> atau <code>N=207</code>), model End-to-End GNN mudah mengalami <i>over-smoothing</i>; meskipun diatasi oleh pemisahan Stage 1 + Stage 2 di NAGAE, Stage 1 bersifat tanpa pengawasan sehingga dimensi laten <code>Z_0..Z_15</code> tidak otomatis bermakna semantik tunggal tanpa bantuan TreeSHAP/Jacobian.
+      </div>
+      <div class="calc-step" style="border-left-color:#7c3aed;">
+        <b>3. Kelemahan Asumsi Kausalitas &amp; Stabilitas Shock:</b><br>
+        &bull; <b>Simulasi Kontrafaktual Bersifat Asosiatif-Struktural:</b> Pergeseran <code>-&delta;&sigma;</code> pada fitur episentrum mengukur respons sistem berdasarkan pola keterkaitan historis yang dipelajari model, bukan uji eksperimen acak alami (<i>natural experiment</i>) murni.<br>
+        &bull; <b>Trade-off Pohon vs Saraf:</b> Jalur <code>LightGBM</code> memiliki akurasi tajam tetapi fungsi tangganya diskrit (varians CV antar-seed lebih tinggi saat shock), sementara <code>ExpDL</code> sangat mulus (<i>Dose Smoothness R&sup2; &approx; 1,0</i>) namun akurasi titik pada dataset kecil sedikit di bawah LightGBM; bobot Hybrid <code>0,60 / 0,40</code> masih menggunakan rasio tetap.
+      </div>
+      <div class="calc-step" style="border-left-color:#0f766e;">
+        <b>4. Saran Penelitian Lebih Lanjut:</b><br>
+        &bull; <b>Graf Dinamis Berbobot Arus Ekonomi (<i>Weighted Dynamic Graph</i>):</b> Mengganti sisi biner darat/laut dengan data mobilitas komuter, transaksi pembayaran digital, atau arus perdagangan antar-daerah per kuartal.<br>
+        &bull; <b>Meta-Learner Adaptif &amp; Kuantifikasi Ketidakpastian:</b> Mengganti bobot statis <code>0,60 / 0,40</code> dengan <i>stacking meta-learner</i> yang belajar otomatis per klaster wilayah serta menambahkan <i>Conformal Prediction</i> untuk interval kepercayaan prediksi TPT &amp; dampak shock.<br>
+        &bull; <b>Integrasi Data Sub-Tahunan &amp; Inferensi Kausal:</b> Menggabungkan sinyal proksi satelit/lowongan kerja daring bulanan dengan metode <i>Double Machine Learning (DML)</i> spasial untuk memisahkan efek kausal murni dari korelasi spasial.
+      </div>
     </div>
   </div>
 </section>
